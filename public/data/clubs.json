@@ -1,0 +1,542 @@
+{
+  "memberships": [
+    {
+      "membership_id": "CM-0001",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0002",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-03",
+      "role": "captain",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0003",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0004",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0005",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-03",
+      "role": "vice_captain",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0006",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-10",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0007",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-10",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0008",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-10",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0009",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-17",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0010",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-02-17",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0011",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-03-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0012",
+      "club_id": "CLB-CHESS",
+      "joined_date": "2027-03-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0013",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-02-04",
+      "role": "captain",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0014",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-02-04",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0015",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-02-04",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0016",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-02-11",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0017",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-02-11",
+      "role": "vice_captain",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0018",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-02-18",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0019",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-02-18",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0020",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-02-25",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0021",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-03-04",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0022",
+      "club_id": "CLB-DEBATE",
+      "joined_date": "2027-03-04",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0023",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-05",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0024",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-05",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0025",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-05",
+      "role": "captain",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0026",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-05",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0027",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-05",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0028",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-12",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0029",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-12",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0030",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-12",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0031",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-19",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0032",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-19",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0033",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-19",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0034",
+      "club_id": "CLB-SPELL",
+      "joined_date": "2027-02-26",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0035",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0036",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0037",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0038",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-10",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0039",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-10",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0040",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-10",
+      "role": "captain",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0041",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-17",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0042",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-17",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0043",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-24",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0044",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-02-24",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0045",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-03-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0046",
+      "club_id": "CLB-GARDEN",
+      "joined_date": "2027-03-03",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0047",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-09",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0048",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-09",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0049",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-09",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0050",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-09",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0051",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-09",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0052",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-16",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0053",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-16",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0054",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-16",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0055",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-16",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0056",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-23",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0057",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-23",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0058",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-02-23",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0059",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-03-02",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0060",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-03-02",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0061",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-03-02",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0062",
+      "club_id": "CLB-MUSIC",
+      "joined_date": "2027-03-02",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0063",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-04",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0064",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-04",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0065",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-04",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0066",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-11",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0067",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-11",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0068",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-11",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0069",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-18",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0070",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-18",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0071",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-18",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0072",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-25",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0073",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-25",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0074",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-02-25",
+      "role": "captain",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0075",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-03-04",
+      "role": "member",
+      "status": "active"
+    },
+    {
+      "membership_id": "CM-0076",
+      "club_id": "CLB-ART",
+      "joined_date": "2027-03-04",
+      "role": "member",
+      "status": "active"
+    }
+  ],
+  "totals": {
+    "memberships": 76,
+    "active": 76,
+    "clubs": 6,
+    "academic_year_id": "AY-2027"
+  }
+}

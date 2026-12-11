@@ -1,0 +1,77 @@
+{
+  "teams": [
+    {
+      "team_id": "TEAM-FOOTBALL",
+      "name": "Ethan Eagles (Football)",
+      "sport": "Football",
+      "gender_category": "Boys",
+      "age_band": "Standards 4-7",
+      "home_venue": "ROOM-PLAY",
+      "training_days": [
+        "Tuesday",
+        "Thursday"
+      ],
+      "training_time": "15:00-16:15",
+      "squad_size": 15,
+      "founded_year": 2010,
+      "status": "active",
+      "photo": ""
+    },
+    {
+      "team_id": "TEAM-NETBALL",
+      "name": "Ethan Eagles (Netball)",
+      "sport": "Netball",
+      "gender_category": "Girls",
+      "age_band": "Standards 4-7",
+      "home_venue": "ROOM-PLAY",
+      "training_days": [
+        "Monday",
+        "Wednesday"
+      ],
+      "training_time": "15:00-16:15",
+      "squad_size": 12,
+      "founded_year": 2010,
+      "status": "active",
+      "photo": ""
+    },
+    {
+      "team_id": "TEAM-ATHLETICS",
+      "name": "Ethan Eagles (Athletics)",
+      "sport": "Athletics (Track & Field)",
+      "gender_category": "Mixed",
+      "age_band": "Standards 4-7",
+      "home_venue": "ROOM-PLAY",
+      "training_days": [
+        "Monday",
+        "Friday"
+      ],
+      "training_time": "15:00-16:15",
+      "squad_size": 20,
+      "events": "Sprints (100m, 200m), middle distance (800m), relay, long jump, high jump, shot put",
+      "founded_year": 2010,
+      "status": "active",
+      "photo": ""
+    },
+    {
+      "team_id": "TEAM-CHESS",
+      "name": "Ethan Eagles (Chess)",
+      "sport": "Chess",
+      "gender_category": "Mixed",
+      "age_band": "Standards 4-7",
+      "home_venue": "ROOM-LIB",
+      "training_days": [
+        "Tuesday"
+      ],
+      "training_time": "14:15-15:30",
+      "squad_size": 6,
+      "founded_year": 2014,
+      "status": "active",
+      "photo": ""
+    }
+  ],
+  "totals": {
+    "teams": 4,
+    "total_players": 53,
+    "campus_id": "CAM-BROADHURST"
+  }
+}

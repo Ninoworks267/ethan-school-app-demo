@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Ethan English Medium — Fixture Planner</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brown:#4b2e21;
+  --brown-d:#2d1a12;
+  --brown-l:#7a5340;
+  --tan:#dcbc8f;
+  --cream:#fbf6ee;
+  --ink:#2a1b13;
+  --muted:#8b7163;
+  --line:#eadfd2;
+  --danger:#b23b2e;
+  --warn:#b96b18;
+  --ok:#2f6b3a;
+}
+[hidden]{display:none!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--brown);color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink)}
+img{display:block;max-width:100%}
+
+/* ---------- Sticky Header ---------- */
+.hdr{position:sticky;top:0;z-index:30;height:62px;background:#fff;color:var(--brown-d);display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.hdr-l{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.back{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--brown-d)}
+.back:active{background:#f1ece7}
+.back svg{width:24px;height:24px}
+.badge{width:44px;height:44px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--brown);color:var(--tan);font-weight:700;font-size:20px;flex-shrink:0}
+.badge img{width:100%;height:100%;object-fit:cover}
+.hdr-name{margin-left:auto;font-weight:700;font-size:15px;color:var(--brown-d);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* ---------- Layout & Bottom Nav ---------- */
+.main{max-width:520px;margin:0 auto;padding:16px 12px 96px}
+.pagetitle{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;color:#fff;margin:4px 2px 12px}
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brown-d);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+#nav{display:flex;width:100%;max-width:520px}
+.nav-btn{flex:1;height:58px;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.5;position:relative}
+.nav-btn.on{opacity:1}
+.nav-btn.on::after{content:'';position:absolute;bottom:0;left:28%;right:28%;height:3px;border-radius:3px 3px 0 0;background:#fff}
+.nav-btn svg{width:25px;height:25px}
+
+/* ---------- Cards, Forms, Lists ---------- */
+.sec{background:var(--cream);color:var(--ink);border-radius:16px;padding:16px;margin-bottom:12px}
+.sec h2{font-size:16px;color:var(--brown-d);margin-bottom:4px;font-family:Georgia,"Times New Roman",serif}
+.hint{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px}
+.sub{font-size:12px;color:var(--muted)}
+.btn{display:inline-block;padding:11px 16px;border-radius:10px;background:var(--brown);color:#fff;font-weight:600;font-size:14px;text-align:center}
+.btn.small{padding:7px 12px;font-size:12px;border-radius:8px}
+.btn.ghost{background:#fff;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--brown)}
+.btn.danger{background:var(--danger)}
+.btn.tan{background:var(--tan);color:var(--brown-d)}
+.btn.full{display:block;width:100%;margin-top:8px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:11px}
+.field>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:14px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brown)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.list-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list-row:last-child{border-bottom:none}
+.list-row b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row2{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;gap:8px}
+.row2:last-child{border-bottom:none}
+.row2 span{color:var(--muted)}
+.grow{flex:1;min-width:0}
+
+/* ---------- Square Rounded Thumbnails & Tags ---------- */
+.sq{width:46px;height:46px;border-radius:12px;overflow:hidden;background:var(--brown);color:var(--tan);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Georgia,serif;font-size:15px;flex-shrink:0;aspect-ratio:1/1}
+.sq img{width:100%;height:100%;object-fit:cover}
+.sq.sm{width:38px;height:38px;border-radius:10px;font-size:13px}
+.sq.lg{width:64px;height:64px;border-radius:14px;font-size:20px}
+.tag{display:inline-block;font-size:11px;font-weight:600;background:#efe4d6;color:var(--brown);padding:2px 8px;border-radius:8px;margin-top:4px;margin-right:4px}
+.tag.ok{background:#dfeee2;color:var(--ok)}
+.tag.warn{background:#fef0dc;color:var(--warn)}
+.tag.danger{background:#fbe3df;color:var(--danger)}
+.tag.dark{background:var(--brown-d);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.stat{background:#fff;border-radius:10px;padding:9px 4px;text-align:center}
+.stat b{display:block;font-size:18px;color:var(--brown-d)}
+.stat span{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+/* ---------- Segmented Control, Pills, Search ---------- */
+.seg{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;padding:9px 6px;border-radius:9px;font-size:13px;font-weight:600;color:#fff;opacity:.75}
+.seg button.on{background:#fff;color:var(--brown-d);opacity:1}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{padding:7px 12px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.14);color:#fff}
+.pill.on{background:var(--tan);color:var(--brown-d)}
+.search input{width:100%;padding:11px 14px;border-radius:12px;border:none;background:#fff;outline:none;font-size:14px;margin-bottom:12px}
+
+/* ---------- Fixture Cards & Matchups ---------- */
+.fx{background:var(--cream);color:var(--ink);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.fx-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.fx-date{font-size:11px;font-weight:700;background:var(--brown);color:#fff;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.fx-title{font-family:Georgia,serif;font-size:16px;font-weight:700;color:var(--brown-d);margin-bottom:6px}
+.versus{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:10px;margin:8px 0;border:1px solid var(--line)}
+.side{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.side.right{justify-content:flex-end;text-align:right}
+.vs-pill{font-size:11px;font-weight:800;color:var(--muted);background:var(--cream);padding:4px 7px;border-radius:8px;flex-shrink:0}
+.score-box{font-family:Georgia,serif;font-size:16px;font-weight:700;color:var(--brown-d);background:#efe4d6;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.clash-box{background:#fbe3df;color:var(--danger);border-radius:10px;padding:10px 12px;font-size:12px;margin:8px 0;line-height:1.45}
+.clash-box.warn{background:#fef0dc;color:var(--warn)}
+
+/* ---------- Squad Picker Checkboxes ---------- */
+.squad-grid{display:grid;grid-template-columns:1fr;gap:6px;max-height:240px;overflow-y:auto;padding:2px}
+.sq-opt{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.sq-opt.picked{border-color:var(--brown);background:#f5ece0}
+.sq-opt input{width:17px;height:17px;accent-color:var(--brown)}
+
+/* ---------- Standings Table ---------- */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 4px;border-bottom:1.5px solid var(--line)}
+.tbl td{padding:9px 4px;border-bottom:1px solid var(--line)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl .num{text-align:center;font-weight:600}
+
+.empty{text-align:center;color:rgba(255,255,255,.85);padding:44px 20px;font-size:14px;line-height:1.5}
+.empty .em{font-size:40px;margin-bottom:8px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-6px);background:var(--brown-d);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:200;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7b241c}
+.toast.success{background:#2f6b3a}
+</style>
+</head>
+<body>
+
+<nav aria-label="App navigation" style="display:flex;align-items:center;gap:18px;padding:9px 16px;background:#0f2137;color:#fff;font:600 13px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"><a href="../../index.html" style="color:#fff;text-decoration:none">&#8592; Home</a><a href="../../demo/index.html" style="color:#e7edf4;text-decoration:none;font-weight:400;margin-left:auto">Demo</a></nav>
+
+<header class="hdr">
+  <div class="hdr-l">
+    <button class="back" id="backBtn" data-a="back" aria-label="Back" hidden></button>
+    <div class="badge" id="badge">FP</div>
+  </div>
+  <div class="hdr-name" id="hdrTitle">Fixture Planner</div>
+</header>
+
+<main class="main" id="main"></main>
+
+<nav class="bottom"><div id="nav"></div></nav>
+
+<div class="toast" id="toast"></div>
+
+<input type="file" id="folderInput" webkitdirectory multiple hidden>
+
+<script>
+'use strict';
+
+/* ============================================================
+   ICONS & SEED CATALOGS (Aligned with Clubs.json & sports_teams.json)
+   ============================================================ */
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  cal:     svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  plus:    svg('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>'),
+  users:   svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5.5 5.5 0 0 1 5.5 5.5"/>'),
+  trophy:  svg('<path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H4a2 2 0 0 0 0 4h2M18 6h2a2 2 0 0 1 0 4h-2M12 15v4M8 21h8"/>'),
+  sliders: svg('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),
+  back:    svg('<path d="M15 18l-6-6 6-6"/>')
+};
+
+const SEED_CLUBS_META = {
+  'CLB-CHESS':  { name: 'Chess Club', activity_type: 'club', venue: 'ROOM-LIB', day: 'Tuesday', time: '14:15-15:30', coach: 'TCH-0002' },
+  'CLB-DEBATE': { name: 'Debate & Public Speaking', activity_type: 'club', venue: 'ROOM-HALL', day: 'Wednesday', time: '15:00-16:15', coach: 'TCH-0011' },
+  'CLB-SPELL':  { name: 'Spelling Bee Club', activity_type: 'club', venue: 'ROOM-LIB', day: 'Thursday', time: '14:15-15:15', coach: 'TCH-0014' },
+  'CLB-GARDEN': { name: 'Young Gardeners Club', activity_type: 'club', venue: 'ROOM-GARD', day: 'Tuesday', time: '15:00-16:00', coach: 'TCH-0019' },
+  'CLB-MUSIC':  { name: 'School Choir & Marimba', activity_type: 'club', venue: 'ROOM-MUS', day: 'Monday', time: '15:00-16:15', coach: 'INS-0004' },
+  'CLB-ART':    { name: 'Creative Art Club', activity_type: 'club', venue: 'ROOM-ART', day: 'Wednesday', time: '15:00-16:00', coach: 'TCH-0022' }
+};
+
+const SEED = {
+  houses: [
+    { id: 'kudu', name: 'Kudu House', color: '#b23b2e' },
+    { id: 'eagle', name: 'Eagle House', color: '#1f5a8a' },
+    { id: 'lion', name: 'Lion House', color: '#c4841d' },
+    { id: 'baobab', name: 'Baobab House', color: '#2f6b3a' }
+  ],
+  schools: [
+    { id: 'SCH-ETHAN', name: 'Ethan English Medium', color: '#4b2e21' },
+    { id: 'SCH-BROAD', name: 'Broadhurst Primary Academy', color: '#1f5a8a' },
+    { id: 'SCH-PHAK', name: 'Phakalane Junior School', color: '#2f6b3a' },
+    { id: 'SCH-WEST', name: 'Westwood International', color: '#b23b2e' },
+    { id: 'SCH-MARU', name: 'Maru-a-Pula Prep', color: '#8c5219' }
+  ],
+  venues: {
+    'ROOM-PLAY': 'Main Sports Playing Field',
+    'ROOM-LIB': 'School Library & Board Room',
+    'ROOM-HALL': 'Main Assembly Hall',
+    'ROOM-GARD': 'Botanical & School Garden',
+    'ROOM-MUS': 'Music & Marimba Room',
+    'ROOM-ART': 'Visual Arts Studio',
+    'AWAY-GROUND': 'Visiting School Venue (Away)'
+  },
+  staff_names: {
+    'TCH-0002': 'Mr. K. Chitate (Teacher)',
+    'TCH-0011': 'Mrs. N. Khumalo (Teacher)',
+    'TCH-0014': 'Ms. R. Dube (Teacher)',
+    'TCH-0019': 'Mrs. L. Ncube (Teacher)',
+    'TCH-0022': 'Ms. C. Phiri (Teacher)',
+    'TCH-0026': 'Mr. T. Moyo (PE Teacher)',
+    'INS-0004': 'Mr. S. Kgosi (Music Instructor)',
+    'INS-0007': 'Coach B. Ndlovu (Football Instructor)',
+    'INS-0009': 'Coach P. Sithole (Netball/Athletics)',
+    'INS-0010': 'Mr. D. Molefe (Chess Instructor)'
+  },
+  societies: [
+    {
+      society_id: 'SOC-STEM', name: 'STEM & Robotics Society', activity_type: 'society',
+      age_band: 'Standards 4-7', gender_category: 'Mixed', home_venue: 'ROOM-LIB',
+      training_days: ['Thursday'], training_time: '15:00-16:15',
+      head_coach_teacher_id: 'TCH-0002', captain_student_id: 'STU-0211', vice_captain_student_id: 'STU-0221',
+      members: ['STU-0211', 'STU-0221', 'STU-0214', 'STU-0235', 'STU-0181', 'STU-0191']
+    },
+    {
+      society_id: 'SOC-ECO', name: 'Eco & Wildlife Society', activity_type: 'society',
+      age_band: 'Standards 3-7', gender_category: 'Mixed', home_venue: 'ROOM-GARD',
+      training_days: ['Friday'], training_time: '14:15-15:15',
+      head_coach_teacher_id: 'TCH-0019', captain_student_id: 'STU-0151', vice_captain_student_id: 'STU-0156',
+      members: ['STU-0121', 'STU-0124', 'STU-0151', 'STU-0156', 'STU-0174', 'STU-0188']
+    }
+  ],
+  Clubs: {
+    memberships: [
+      { membership_id: 'CM-0001', club_id: 'CLB-CHESS', student_id: 'STU-0211', role: 'member', status: 'active' },
+      { membership_id: 'CM-0002', club_id: 'CLB-CHESS', student_id: 'STU-0221', role: 'captain', status: 'active' },
+      { membership_id: 'CM-0005', club_id: 'CLB-CHESS', student_id: 'STU-0227', role: 'vice_captain', status: 'active' },
+      { membership_id: 'CM-0013', club_id: 'CLB-DEBATE', student_id: 'STU-0211', role: 'captain', status: 'active' },
+      { membership_id: 'CM-0017', club_id: 'CLB-DEBATE', student_id: 'STU-0235', role: 'vice_captain', status: 'active' },
+      { membership_id: 'CM-0025', club_id: 'CLB-SPELL', student_id: 'STU-0123', role: 'captain', status: 'active' },
+      { membership_id: 'CM-0040', club_id: 'CLB-GARDEN', student_id: 'STU-0151', role: 'captain', status: 'active' },
+      { membership_id: 'CM-0047', club_id: 'CLB-MUSIC', student_id: 'STU-0012', role: 'member', status: 'active' },
+      { membership_id: 'CM-0074', club_id: 'CLB-ART', student_id: 'STU-0142', role: 'captain', status: 'active' }
+    ]
+  },
+  sports_teams: {
+    teams: [
+      {
+        team_id: 'TEAM-FOOTBALL', name: 'Ethan Eagles (Football)', sport: 'Football', gender_category: 'Boys',
+        age_band: 'Standards 4-7', head_coach_instructor_id: 'INS-0007', assistant_coach_teacher_id: 'TCH-0026',
+        captain_student_id: 'STU-0123', vice_captain_student_id: 'STU-0181', home_venue: 'ROOM-PLAY',
+        training_days: ['Tuesday', 'Thursday'], training_time: '15:00-16:15',
+        players: ['STU-0121','STU-0123','STU-0125','STU-0132','STU-0134','STU-0136','STU-0138','STU-0143','STU-0146','STU-0157','STU-0164','STU-0172','STU-0175','STU-0181','STU-0185']
+      },
+      {
+        team_id: 'TEAM-NETBALL', name: 'Ethan Eagles (Netball)', sport: 'Netball', gender_category: 'Girls',
+        age_band: 'Standards 4-7', head_coach_teacher_id: 'TCH-0026', assistant_coach_instructor_id: 'INS-0009',
+        captain_student_id: 'STU-0126', vice_captain_student_id: 'STU-0153', home_venue: 'ROOM-PLAY',
+        training_days: ['Monday', 'Wednesday'], training_time: '15:00-16:15',
+        players: ['STU-0122','STU-0124','STU-0126','STU-0128','STU-0133','STU-0137','STU-0140','STU-0144','STU-0148','STU-0153','STU-0158','STU-0161']
+      },
+      {
+        team_id: 'TEAM-ATHLETICS', name: 'Ethan Eagles (Athletics)', sport: 'Athletics (Track & Field)', gender_category: 'Mixed',
+        age_band: 'Standards 4-7', head_coach_teacher_id: 'TCH-0026', head_coach_instructor_id: 'INS-0009',
+        captain_student_id: 'STU-0161', vice_captain_student_id: 'STU-0123', home_venue: 'ROOM-PLAY',
+        training_days: ['Monday', 'Friday'], training_time: '15:00-16:15',
+        players: ['STU-0121','STU-0122','STU-0123','STU-0125','STU-0127','STU-0134','STU-0136','STU-0138','STU-0142','STU-0146','STU-0151','STU-0154','STU-0157','STU-0161','STU-0164','STU-0172','STU-0181','STU-0184','STU-0188','STU-0191']
+      },
+      {
+        team_id: 'TEAM-CHESS', name: 'Ethan Eagles (Chess)', sport: 'Chess', gender_category: 'Mixed',
+        age_band: 'Standards 4-7', head_coach_teacher_id: 'TCH-0002', head_coach_instructor_id: 'INS-0010',
+        captain_student_id: 'STU-0221', vice_captain_student_id: 'STU-0227', home_venue: 'ROOM-LIB',
+        training_days: ['Tuesday'], training_time: '14:15-15:30',
+        players: ['STU-0123','STU-0132','STU-0211','STU-0221','STU-0227','STU-0235']
+      }
+    ]
+  },
+  fixtures: [
+    {
+      fixture_id: 'FIX-2027-001',
+      title: 'Inter-School Friendly: Football vs Broadhurst',
+      scope: 'inter_school',
+      activity_type: 'sports',
+      entity_id: 'TEAM-FOOTBALL',
+      format: 'Head-to-Head',
+      division: 'Boys · Standards 4-7',
+      home_side: 'Ethan Eagles (Football)',
+      away_side: 'Broadhurst Primary Academy',
+      home_color: '#4b2e21',
+      away_color: '#1f5a8a',
+      date: '2027-02-18',
+      start_time: '15:00',
+      end_time: '16:15',
+      venue_id: 'ROOM-PLAY',
+      official_id: 'INS-0007',
+      squad_ids: ['STU-0121', 'STU-0123', 'STU-0125', 'STU-0132', 'STU-0181'],
+      status: 'completed',
+      home_score: '3',
+      away_score: '1',
+      winner: 'Ethan Eagles (Football)',
+      notes: 'Goals by STU-0123 (2) and STU-0181 (1).'
+    },
+    {
+      fixture_id: 'FIX-2027-002',
+      title: 'Inter-House Debate Semi-Final: Kudu vs Eagle',
+      scope: 'inter_house',
+      activity_type: 'club',
+      entity_id: 'CLB-DEBATE',
+      format: 'Knockout',
+      division: 'Open · Standards 4-7',
+      home_side: 'Kudu House',
+      away_side: 'Eagle House',
+      home_color: '#b23b2e',
+      away_color: '#1f5a8a',
+      date: '2027-02-24',
+      start_time: '15:00',
+      end_time: '16:15',
+      venue_id: 'ROOM-HALL',
+      official_id: 'TCH-0011',
+      squad_ids: ['STU-0211', 'STU-0235'],
+      status: 'scheduled',
+      home_score: '',
+      away_score: '',
+      winner: '',
+      notes: 'Motion: Technology in primary classrooms accelerates critical thinking.'
+    },
+    {
+      fixture_id: 'FIX-2027-003',
+      title: 'Inter-School STEM & Robotics Challenge',
+      scope: 'inter_school',
+      activity_type: 'society',
+      entity_id: 'SOC-STEM',
+      format: 'Tournament',
+      division: 'Mixed · Standards 4-7',
+      home_side: 'STEM & Robotics Society',
+      away_side: 'Phakalane Junior School',
+      home_color: '#4b2e21',
+      away_color: '#2f6b3a',
+      date: '2027-03-04',
+      start_time: '14:30',
+      end_time: '16:00',
+      venue_id: 'ROOM-LIB',
+      official_id: 'TCH-0002',
+      squad_ids: ['STU-0211', 'STU-0221', 'STU-0214', 'STU-0235'],
+      status: 'scheduled',
+      home_score: '',
+      away_score: '',
+      winner: '',
+      notes: 'Line-following rover & coding sprint.'
+    }
+  ]
+};
+
+const S = {
+  files: {},
+  blobs: {},
+  urls: {},
+  localFixtures: [],
+  stack: [{ v: 'schedule' }],
+  schedSeg: 'upcoming',
+  scopeFilter: 'all',
+  typeFilter: 'all',
+  rosterType: 'all',
+  rosterQ: '',
+  standScope: 'inter_house',
+  // Form state for builder
+  formScope: 'inter_house',
+  formType: 'sports',
+  formEntity: 'TEAM-FOOTBALL',
+  formMode: 'single', // 'single' or 'round_robin'
+  pickedSquad: new Set(['STU-0123', 'STU-0181'])
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s ?? '').toLowerCase().replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const initials = n => String(n || '?').replace(/^(mr|mrs|ms|dr|prof|coach)\.?\s+/i, '').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase();
+const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+function fmtDate(s) {
+  if (!s) return '';
+  const d = new Date(String(s).length <= 10 ? s + 'T12:00:00' : s);
+  return isNaN(d) ? String(s) : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function dayName(s) {
+  if (!s) return '';
+  const d = new Date(String(s).length <= 10 ? s + 'T12:00:00' : s);
+  return isNaN(d) ? '' : d.toLocaleDateString('en-US', { weekday: 'long' });
+}
+
+function toMinutes(hhmm) {
+  const [h, m] = String(hhmm || '00:00').split(':').map(Number);
+  return (h || 0) * 60 + (m || 0);
+}
+
+function timesOverlap(s1, e1, s2, e2) {
+  const a1 = toMinutes(s1), b1 = toMinutes(e1 || s1) || (a1 + 60);
+  const a2 = toMinutes(s2), b2 = toMinutes(e2 || s2) || (a2 + 60);
+  return a1 < b2 && a2 < b1;
+}
+
+function toast(msg, type = 'info') {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + (type === 'info' ? '' : type);
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ============================================================
+   INDEXEDDB PERSISTENCE
+   ============================================================ */
+let dbPromise = null;
+function openDB() {
+  if (!dbPromise) dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('ethan_fixture_planner_v1', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+function tx(mode, fn) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const t = db.transaction('kv', mode);
+    const req = fn(t.objectStore('kv'));
+    t.oncomplete = () => res(req ? req.result : undefined);
+    t.onerror = () => rej(t.error);
+  }));
+}
+function listPrefix(prefix) {
+  return openDB().then(db => new Promise((res, rej) => {
+    const out = [];
+    const t = db.transaction('kv', 'readonly');
+    const rq = t.objectStore('kv').openCursor(IDBKeyRange.bound(prefix, prefix + '\uffff'));
+    rq.onsuccess = () => {
+      const c = rq.result;
+      if (c) { out.push({ key: c.key, value: c.value }); c.continue(); } else res(out);
+    };
+    rq.onerror = () => rej(rq.error);
+  }));
+}
+
+async function loadAll() {
+  for (const { key, value } of await listPrefix('file:')) S.files[key.slice(5)] = value;
+  for (const { value } of await listPrefix('fx:')) S.localFixtures.push(value);
+}
+
+/* ============================================================
+   UNIFIED DATA RESOLVERS (Clubs.json + sports_teams.json + Societies)
+   ============================================================ */
+function getFile(name) {
+  const hit = Object.keys(S.files).find(k => norm(k) === norm(name));
+  return hit ? S.files[hit] : SEED[name];
+}
+
+function studentLabel(stuId) {
+  const stFile = getFile('students');
+  if (stFile) {
+    const list = Array.isArray(stFile) ? stFile : (stFile.students || []);
+    const found = list.find(x => String(x.student_id || x.id) === String(stuId));
+    if (found) {
+      const nm = found.name || [found.first_name, found.last_name].filter(Boolean).join(' ');
+      const cls = found.class_name || found.class || '';
+      const hs = found.house || found.house_id || '';
+      return `${nm}${cls ? ' (' + cls + ')' : ''}${hs ? ' · ' + hs : ''}`;
+    }
+  }
+  return stuId;
+}
+
+function staffLabel(id) {
+  if (!id) return 'Unassigned';
+  for (const fname of ['teachers', 'instructors', 'staff']) {
+    const f = getFile(fname);
+    if (f) {
+      const list = Array.isArray(f) ? f : Object.values(f).find(Array.isArray) || [];
+      const found = list.find(x => String(x.teacher_id || x.instructor_id || x.id) === String(id));
+      if (found) return found.name || [found.first_name, found.last_name].filter(Boolean).join(' ');
+    }
+  }
+  return SEED.staff_names[id] || id;
+}
+
+function venueLabel(id) {
+  const vf = getFile('venues') || getFile('rooms');
+  if (vf) {
+    const list = Array.isArray(vf) ? vf : Object.values(vf).find(Array.isArray) || [];
+    const found = list.find(x => String(x.room_id || x.venue_id || x.id) === String(id));
+    if (found) return found.name || found.title || id;
+  }
+  return SEED.venues[id] || id || 'Main Grounds';
+}
+
+function getHouses() {
+  const hf = getFile('houses');
+  const list = Array.isArray(hf) ? hf : (hf && hf.houses ? hf.houses : SEED.houses);
+  return list.map(h => ({ id: h.id || norm(h.name), name: h.name, color: h.color || '#4b2e21' }));
+}
+
+function getSchools() {
+  const sf = getFile('schools');
+  const list = Array.isArray(sf) ? sf : (sf && sf.schools ? sf.schools : SEED.schools);
+  return list;
+}
+
+// Builds unified catalog of Sports Teams, Clubs (grouped from Clubs.json), and Societies
+function getEntities() {
+  const out = [];
+
+  // 1. Sports Teams from sports_teams.json
+  const stData = getFile('sports_teams');
+  const teams = Array.isArray(stData) ? stData : (stData && stData.teams ? stData.teams : []);
+  teams.forEach(t => {
+    const officials = [t.head_coach_teacher_id, t.head_coach_instructor_id, t.assistant_coach_teacher_id, t.assistant_coach_instructor_id].filter(Boolean);
+    out.push({
+      id: t.team_id,
+      name: t.name,
+      subLabel: `${t.sport} · ${t.gender_category} · ${t.age_band}`,
+      activity_type: 'sports',
+      division: `${t.gender_category} · ${t.age_band}`,
+      venue: t.home_venue || 'ROOM-PLAY',
+      training_days: t.training_days || [],
+      training_time: t.training_time || '',
+      officials,
+      captain: t.captain_student_id || '',
+      vice_captain: t.vice_captain_student_id || '',
+      members: (t.players || []).map(pid => ({
+        student_id: pid,
+        role: pid === t.captain_student_id ? 'captain' : (pid === t.vice_captain_student_id ? 'vice_captain' : 'member')
+      }))
+    });
+  });
+
+  // 2. Clubs grouped from Clubs.json memberships
+  const clData = getFile('Clubs') || getFile('clubs');
+  const memberships = Array.isArray(clData) ? clData : (clData && clData.memberships ? clData.memberships : []);
+  const byClub = new Map();
+  memberships.filter(m => !m.status || m.status === 'active').forEach(m => {
+    if (!byClub.has(m.club_id)) byClub.set(m.club_id, []);
+    byClub.get(m.club_id).push({ student_id: m.student_id, role: m.role || 'member' });
+  });
+  for (const [cid, mems] of byClub.entries()) {
+    const meta = SEED_CLUBS_META[cid] || { name: cid.replace(/^CLB-/, '') + ' Club', venue: 'ROOM-HALL', day: 'Wednesday', time: '15:00-16:00', coach: '' };
+    const cap = mems.find(x => x.role === 'captain');
+    const vcap = mems.find(x => x.role === 'vice_captain');
+    out.push({
+      id: cid,
+      name: meta.name,
+      subLabel: `Club · ${mems.length} active members`,
+      activity_type: 'club',
+      division: 'Open · Standards 1-7',
+      venue: meta.venue,
+      training_days: meta.day ? [meta.day] : [],
+      training_time: meta.time || '',
+      officials: meta.coach ? [meta.coach] : [],
+      captain: cap ? cap.student_id : '',
+      vice_captain: vcap ? vcap.student_id : '',
+      members: mems
+    });
+  }
+
+  // 3. Societies from societies.json or seed
+  const socData = getFile('societies');
+  const socs = Array.isArray(socData) ? socData : (socData && socData.societies ? socData.societies : []);
+  socs.forEach(s => {
+    out.push({
+      id: s.society_id || s.id,
+      name: s.name,
+      subLabel: `Society · ${s.age_band || 'Open'}`,
+      activity_type: 'society',
+      division: `${s.gender_category || 'Mixed'} · ${s.age_band || 'Open'}`,
+      venue: s.home_venue || 'ROOM-LIB',
+      training_days: s.training_days || [],
+      training_time: s.training_time || '',
+      officials: [s.head_coach_teacher_id, s.head_coach_instructor_id].filter(Boolean),
+      captain: s.captain_student_id || '',
+      vice_captain: s.vice_captain_student_id || '',
+      members: (s.members || []).map(pid => ({
+        student_id: pid,
+        role: pid === s.captain_student_id ? 'captain' : (pid === s.vice_captain_student_id ? 'vice_captain' : 'member')
+      }))
+    });
+  });
+
+  return out;
+}
+
+function entityById(id) {
+  return getEntities().find(e => e.id === id) || { id, name: id, activity_type: 'sports', members: [], officials: [], training_days: [] };
+}
+
+function getAllFixtures() {
+  const base = getFile('fixtures');
+  const list = Array.isArray(base) ? base : (base && base.fixtures ? base.fixtures : []);
+  const map = new Map();
+  [...list, ...S.localFixtures].forEach(f => map.set(f.fixture_id, f));
+  return [...map.values()].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.start_time || '').localeCompare(String(b.start_time || '')));
+}
+
+/* ============================================================
+   SMART CLASH & SCHEDULE DETECTOR
+   ============================================================ */
+function detectClashes(draft) {
+  const warnings = [];
+  const all = getAllFixtures().filter(f => f.fixture_id !== draft.fixture_id && f.status !== 'cancelled');
+  const sameDay = all.filter(f => f.date === draft.date);
+
+  // 1. Venue double-booking
+  sameDay.forEach(f => {
+    if (f.venue_id === draft.venue_id && timesOverlap(draft.start_time, draft.end_time, f.start_time, f.end_time)) {
+      warnings.push({ level: 'danger', text: `Venue clash: ${venueLabel(draft.venue_id)} is already booked for "${f.title}" (${f.start_time}–${f.end_time}).` });
+    }
+  });
+
+  // 2. Official / Coach overlap
+  if (draft.official_id) {
+    sameDay.forEach(f => {
+      if (f.official_id === draft.official_id && timesOverlap(draft.start_time, draft.end_time, f.start_time, f.end_time)) {
+        warnings.push({ level: 'danger', text: `Official clash: ${staffLabel(draft.official_id)} is assigned to "${f.title}" at the same time.` });
+      }
+    });
+  }
+
+  // 3. Student / Squad double-booking
+  const draftSquad = new Set(draft.squad_ids || []);
+  sameDay.forEach(f => {
+    if (!timesOverlap(draft.start_time, draft.end_time, f.start_time, f.end_time)) return;
+    const overlapStus = (f.squad_ids || []).filter(sid => draftSquad.has(sid));
+    if (overlapStus.length) {
+      warnings.push({ level: 'danger', text: `Squad clash: ${overlapStus.length} selected learner(s) (${overlapStus.slice(0, 3).join(', ')}) are already scheduled in "${f.title}".` });
+    }
+  });
+
+  // 4. Training day / venue check
+  const dName = dayName(draft.date);
+  const ent = entityById(draft.entity_id);
+  if (ent.training_days && ent.training_days.includes(dName)) {
+    warnings.push({ level: 'warn', text: `Note: ${dName} is a regular training day for ${ent.name} (${ent.training_time}).` });
+  }
+
+  return warnings;
+}
+
+/* ============================================================
+   NAVIGATION & RENDERING
+   ============================================================ */
+const TABS = [
+  ['schedule', 'Schedule & Calendar', 'cal'],
+  ['builder', 'Plan Fixture', 'plus'],
+  ['rosters', 'Clubs, Societies & Teams', 'users'],
+  ['standings', 'Tables & Standings', 'trophy'],
+  ['data', 'Data & Backup', 'sliders']
+];
+
+function renderNav() {
+  const root = S.stack[0].v;
+  $('nav').innerHTML = TABS.map(([id, label, ic]) =>
+    `<button class="nav-btn ${root === id ? 'on' : ''}" data-a="tab" data-v="${id}" aria-label="${label}" title="${label}">${ICON[ic]}</button>`
+  ).join('');
+}
+
+function goTab(v) {
+  S.stack = [{ v }];
+  render();
+  window.scrollTo(0, 0);
+}
+
+function openFixture(id) {
+  S.stack.push({ v: 'fixture_detail', id });
+  render();
+  window.scrollTo(0, 0);
+}
+
+function goBack() {
+  if (S.stack.length > 1) {
+    S.stack.pop();
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+
+function render() {
+  const top = S.stack[S.stack.length - 1];
+  const root = S.stack[0].v;
+  $('backBtn').hidden = S.stack.length < 2;
+  $('backBtn').innerHTML = ICON.back;
+  renderNav();
+
+  if (top.v === 'fixture_detail') {
+    $('hdrTitle').textContent = 'Fixture Match Sheet';
+    $('main').innerHTML = viewFixtureDetail(top.id);
+    return;
+  }
+
+  $('hdrTitle').textContent = 'Ethan Fixture Planner';
+  const views = {
+    schedule: viewSchedule,
+    builder: viewBuilder,
+    rosters: viewRosters,
+    standings: viewStandings,
+    data: viewData
+  };
+  $('main').innerHTML = (views[root] || viewSchedule)();
+}
+
+/* ============================================================
+   VIEW 1: FIXTURE SCHEDULE & CALENDAR
+   ============================================================ */
+function viewSchedule() {
+  const all = getAllFixtures();
+  const filtered = all.filter(f => {
+    const statusOk = S.schedSeg === 'results' ? f.status === 'completed' : f.status !== 'completed';
+    const scopeOk = S.scopeFilter === 'all' || f.scope === S.scopeFilter;
+    const typeOk = S.typeFilter === 'all' || f.activity_type === S.typeFilter;
+    return statusOk && scopeOk && typeOk;
+  });
+
+  return `
+    <h1 class="pagetitle">Fixture Schedule</h1>
+    <div class="seg">
+      <button data-a="sseg" data-v="upcoming" class="${S.schedSeg === 'upcoming' ? 'on' : ''}">Upcoming (${all.filter(f => f.status !== 'completed').length})</button>
+      <button data-a="sseg" data-v="results" class="${S.schedSeg === 'results' ? 'on' : ''}">Results (${all.filter(f => f.status === 'completed').length})</button>
+    </div>
+
+    <div class="pills">
+      <button class="pill ${S.scopeFilter === 'all' ? 'on' : ''}" data-a="fscope" data-v="all">All Scopes</button>
+      <button class="pill ${S.scopeFilter === 'inter_house' ? 'on' : ''}" data-a="fscope" data-v="inter_house">Inter-House</button>
+      <button class="pill ${S.scopeFilter === 'inter_school' ? 'on' : ''}" data-a="fscope" data-v="inter_school">Inter-School</button>
+    </div>
+
+    <div class="pills">
+      <button class="pill ${S.typeFilter === 'all' ? 'on' : ''}" data-a="ftype" data-v="all">All Activities</button>
+      <button class="pill ${S.typeFilter === 'sports' ? 'on' : ''}" data-a="ftype" data-v="sports">Sports Teams</button>
+      <button class="pill ${S.typeFilter === 'club' ? 'on' : ''}" data-a="ftype" data-v="club">Clubs</button>
+      <button class="pill ${S.typeFilter === 'society' ? 'on' : ''}" data-a="ftype" data-v="society">Societies</button>
+    </div>
+
+    ${filtered.length ? filtered.map(f => fixtureCard(f)).join('') : `<div class="empty"><div class="em">📅</div>No fixtures match this filter.<br><button class="btn tan small" style="margin-top:12px" data-a="tab" data-v="builder">+ Plan a Fixture</button></div>`}
+  `;
+}
+
+function fixtureCard(f) {
+  const ent = entityById(f.entity_id);
+  const scopeLabel = f.scope === 'inter_house' ? 'Inter-House' : 'Inter-School';
+  const typeLabel = f.activity_type === 'sports' ? 'Sports' : (f.activity_type === 'club' ? 'Club' : 'Society');
+  return `<div class="fx" data-a="open-fx" data-v="${esc(f.fixture_id)}" style="cursor:pointer">
+    <div class="fx-top">
+      <div>
+        <span class="tag dark">${scopeLabel}</span>
+        <span class="tag">${typeLabel} · ${esc(ent.name)}</span>
+      </div>
+      <span class="fx-date">${esc(fmtDate(f.date))} · ${esc(f.start_time)}</span>
+    </div>
+    <div class="fx-title">${esc(f.title)}</div>
+    <div class="versus">
+      <div class="side">
+        <div class="sq sm" style="background:${esc(f.home_color || '#4b2e21')};color:#fff">${esc(initials(f.home_side))}</div>
+        <b style="font-size:13px">${esc(f.home_side)}</b>
+      </div>
+      ${f.status === 'completed' && f.home_score !== '' ? `<div class="score-box">${esc(f.home_score)} – ${esc(f.away_score)}</div>` : `<div class="vs-pill">VS</div>`}
+      <div class="side right">
+        <b style="font-size:13px">${esc(f.away_side)}</b>
+        <div class="sq sm" style="background:${esc(f.away_color || '#7a5340')};color:#fff">${esc(initials(f.away_side))}</div>
+      </div>
+    </div>
+    <div class="sub">📍 ${esc(venueLabel(f.venue_id))} · 👥 ${(f.squad_ids || []).length} squad selected · ${esc(f.format)}</div>
+  </div>`;
+}
+
+/* ============================================================
+   VIEW 1B: FIXTURE MATCH SHEET & RESULT RECORDER
+   ============================================================ */
+function viewFixtureDetail(id) {
+  const f = getAllFixtures().find(x => x.fixture_id === id);
+  if (!f) return `<div class="empty">Fixture not found.</div>`;
+  const ent = entityById(f.entity_id);
+  return `
+    <div class="sec">
+      <span class="tag dark">${f.scope === 'inter_house' ? 'Inter-House' : 'Inter-School'}</span>
+      <span class="tag">${esc(ent.name)}</span>
+      <span class="tag ${f.status === 'completed' ? 'ok' : ''}">${esc(f.status)}</span>
+      <h2 style="font-size:20px;margin-top:8px">${esc(f.title)}</h2>
+      <div class="versus">
+        <div class="side">
+          <div class="sq" style="background:${esc(f.home_color || '#4b2e21')};color:#fff">${esc(initials(f.home_side))}</div>
+          <div><b>${esc(f.home_side)}</b><div class="sub">Home / Side A</div></div>
+        </div>
+        <div class="vs-pill">VS</div>
+        <div class="side right">
+          <div><b>${esc(f.away_side)}</b><div class="sub">Away / Side B</div></div>
+          <div class="sq" style="background:${esc(f.away_color || '#7a5340')};color:#fff">${esc(initials(f.away_side))}</div>
+        </div>
+      </div>
+      <div class="row2"><span>Date & Time</span><b>${esc(fmtDate(f.date))} · ${esc(f.start_time)}–${esc(f.end_time)}</b></div>
+      <div class="row2"><span>Venue</span><b>${esc(venueLabel(f.venue_id))}</b></div>
+      <div class="row2"><span>Division & Format</span><b>${esc(f.division)} · ${esc(f.format)}</b></div>
+      <div class="row2"><span>Official / Coach</span><b>${esc(staffLabel(f.official_id))}</b></div>
+      ${f.notes ? `<div style="margin-top:10px"><div class="sub" style="font-weight:700">MATCH / EVENT NOTES</div><p style="font-size:13px;margin-top:3px">${esc(f.notes)}</p></div>` : ''}
+    </div>
+
+    <div class="sec">
+      <h2>Selected Squad / Competitors (${(f.squad_ids || []).length})</h2>
+      ${(f.squad_ids || []).length ? f.squad_ids.map(sid => `<div class="list-row">
+        <div class="sq sm">${esc(sid.slice(-3))}</div>
+        <div class="grow"><b>${esc(studentLabel(sid))}</b><div class="sub">${esc(sid)}</div></div>
+      </div>`).join('') : '<div class="sub">No individual squad members tagged yet.</div>'}
+    </div>
+
+    <div class="sec">
+      <h2>Record / Update Result</h2>
+      <div class="grid2">
+        <div class="field"><label>${esc(f.home_side)} Score/Pts</label><input id="resHome" value="${esc(f.home_score ?? '')}" placeholder="e.g. 3 or 45"></div>
+        <div class="field"><label>${esc(f.away_side)} Score/Pts</label><input id="resAway" value="${esc(f.away_score ?? '')}" placeholder="e.g. 1 or 38"></div>
+      </div>
+      <div class="field"><label>Winner / Outcome Summary</label><input id="resWin" value="${esc(f.winner ?? '')}" placeholder="e.g. ${esc(f.home_side)} won by 2 goals"></div>
+      <button class="btn full" data-a="save-result" data-v="${esc(f.fixture_id)}">Save Official Result</button>
+    </div>
+  `;
+}
+
+/* ============================================================
+   VIEW 2: FIXTURE PLANNER & ROUND-ROBIN GENERATOR
+   ============================================================ */
+function viewBuilder() {
+  const entities = getEntities().filter(e => e.activity_type === S.formType);
+  if (!entities.some(e => e.id === S.formEntity) && entities.length) S.formEntity = entities[0].id;
+  const activeEnt = entityById(S.formEntity);
+  const houses = getHouses();
+  const schools = getSchools();
+
+  const isHouse = S.formScope === 'inter_house';
+  const isRR = S.formMode === 'round_robin';
+
+  // Preview clash detection using current defaults
+  const previewDraft = {
+    fixture_id: 'PREVIEW',
+    entity_id: activeEnt.id,
+    date: todayISO(),
+    start_time: activeEnt.training_time ? activeEnt.training_time.split('-')[0] : '15:00',
+    end_time: activeEnt.training_time ? activeEnt.training_time.split('-')[1] : '16:15',
+    venue_id: activeEnt.venue || 'ROOM-PLAY',
+    official_id: activeEnt.officials[0] || '',
+    squad_ids: [...S.pickedSquad]
+  };
+  const clashes = detectClashes(previewDraft);
+
+  return `
+    <h1 class="pagetitle">Plan Fixture</h1>
+
+    <div class="seg">
+      <button data-a="fmode" data-v="single" class="${!isRR ? 'on' : ''}">Single Match / Event</button>
+      <button data-a="fmode" data-v="round_robin" class="${isRR ? 'on' : ''}">Round-Robin Generator</button>
+    </div>
+
+    <div class="sec">
+      <h2>1. Competition Scope & Activity</h2>
+      <div class="grid2">
+        <div class="field"><label>Scope</label>
+          <select id="bScope" data-change="bscope">
+            <option value="inter_house" ${isHouse ? 'selected' : ''}>Inter-House (Intra-School)</option>
+            <option value="inter_school" ${!isHouse ? 'selected' : ''}>Inter-School (Visiting/Away)</option>
+          </select>
+        </div>
+        <div class="field"><label>Category</label>
+          <select id="bType" data-change="btype">
+            <option value="sports" ${S.formType === 'sports' ? 'selected' : ''}>Sports Team</option>
+            <option value="club" ${S.formType === 'club' ? 'selected' : ''}>Club</option>
+            <option value="society" ${S.formType === 'society' ? 'selected' : ''}>Society</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field"><label>Select Team, Club or Society</label>
+        <select id="bEntity" data-change="bentity">
+          ${entities.map(e => `<option value="${esc(e.id)}" ${e.id === activeEnt.id ? 'selected' : ''}>${esc(e.name)} (${esc(e.subLabel)})</option>`).join('')}
+        </select>
+      </div>
+
+      <div class="field"><label>Fixture / Event Title</label>
+        <input id="bTitle" value="${esc((isHouse ? 'Inter-House ' : 'Inter-School ') + activeEnt.name)}">
+      </div>
+
+      ${!isRR ? `
+        <div class="grid2">
+          <div class="field"><label>${isHouse ? 'Home House' : 'Our Side'}</label>
+            ${isHouse
+              ? `<select id="bHome">${houses.map(h => `<option value="${esc(h.name)}">${esc(h.name)}</option>`).join('')}</select>`
+              : `<input id="bHome" value="${esc(activeEnt.name)}">`}
+          </div>
+          <div class="field"><label>${isHouse ? 'Away House / All' : 'Opponent School'}</label>
+            ${isHouse
+              ? `<select id="bAway">${houses.slice().reverse().map(h => `<option value="${esc(h.name)}">${esc(h.name)}</option>`).join('')}<option value="All 4 Houses (Gala/Meet)">All 4 Houses (Gala/Meet)</option></select>`
+              : `<select id="bAway">${schools.filter(s => s.id !== 'SCH-ETHAN').map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')}</select>`}
+          </div>
+        </div>
+      ` : `
+        <div class="hint" style="background:#fff;padding:10px;border-radius:10px;border:1px solid var(--line)">
+          <b>Auto Round-Robin:</b> Generates all 6 pairings across the 4 Houses (Kudu, Eagle, Lion, Baobab) starting on the date below, spaced 7 days apart.
+        </div>
+      `}
+    </div>
+
+    <div class="sec">
+      <h2>2. Schedule, Venue & Officials</h2>
+      <div class="grid2">
+        <div class="field"><label>${isRR ? 'Round 1 Start Date' : 'Date'}</label><input type="date" id="bDate" value="${todayISO()}"></div>
+        <div class="field"><label>Format</label>
+          <select id="bFormat">
+            <option>Head-to-Head</option><option>Multi-House Gala / Meet</option>
+            <option>Knockout Bracket</option><option>Swiss / Board Rounds</option><option>Friendly / Exhibition</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Start Time</label><input type="time" id="bStart" value="${esc((activeEnt.training_time || '15:00-16:15').split('-')[0])}"></div>
+        <div class="field"><label>End Time</label><input type="time" id="bEnd" value="${esc((activeEnt.training_time || '15:00-16:15').split('-')[1] || '16:15')}"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Venue / Room</label>
+          <select id="bVenue">
+            ${Object.entries(SEED.venues).map(([vid, vname]) => `<option value="${esc(vid)}" ${vid === activeEnt.venue ? 'selected' : ''}>${esc(vname)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field"><label>Coach / Official in Charge</label>
+          <select id="bOfficial">
+            ${Object.entries(SEED.staff_names).map(([sid, sname]) => `<option value="${esc(sid)}" ${activeEnt.officials.includes(sid) ? 'selected' : ''}>${esc(sname)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Match Notes / Rules</label><input id="bNotes" placeholder="e.g. Bring house bibs, 20-min halves"></div>
+    </div>
+
+    ${!isRR ? `<div class="sec">
+      <h2>3. Select Match-Day Squad (${S.pickedSquad.size} selected)</h2>
+      <p class="hint">Active roster for <b>${esc(activeEnt.name)}</b>. Captains and vice-captains are tagged.</p>
+      <div class="squad-grid">
+        ${activeEnt.members.map(m => {
+          const checked = S.pickedSquad.has(m.student_id);
+          return `<label class="sq-opt ${checked ? 'picked' : ''}">
+            <input type="checkbox" data-a="toggle-sq" data-v="${esc(m.student_id)}" ${checked ? 'checked' : ''}>
+            <div class="grow">
+              <b style="font-size:13px">${esc(studentLabel(m.student_id))}</b>
+              <div class="sub">${esc(m.student_id)}</div>
+            </div>
+            ${m.role !== 'member' ? `<span class="tag ok">${esc(m.role.replace('_', ' '))}</span>` : ''}
+          </label>`;
+        }).join('')}
+      </div>
+    </div>` : ''}
+
+    ${clashes.length ? clashes.map(c => `<div class="clash-box ${c.level === 'warn' ? 'warn' : ''}">⚠️ ${esc(c.text)}</div>`).join('') : ''}
+
+    <button class="btn full" data-a="${isRR ? 'gen-rr' : 'save-fx'}">
+      ${isRR ? 'Generate Full 4-House Round-Robin Schedule' : 'Publish Fixture to Schedule'}
+    </button>
+  `;
+}
+
+/* ============================================================
+   VIEW 3: CLUBS, SOCIETIES & SPORTS ROSTERS
+   ============================================================ */
+function viewRosters() {
+  const q = norm(S.rosterQ);
+  const list = getEntities().filter(e =>
+    (S.rosterType === 'all' || e.activity_type === S.rosterType) &&
+    (!q || norm(e.name + ' ' + e.subLabel + ' ' + e.id).includes(q))
+  );
+
+  return `
+    <h1 class="pagetitle">Teams, Clubs & Societies</h1>
+    <div class="pills">
+      <button class="pill ${S.rosterType === 'all' ? 'on' : ''}" data-a="rtype" data-v="all">All (${getEntities().length})</button>
+      <button class="pill ${S.rosterType === 'sports' ? 'on' : ''}" data-a="rtype" data-v="sports">Sports Teams</button>
+      <button class="pill ${S.rosterType === 'club' ? 'on' : ''}" data-a="rtype" data-v="club">Clubs</button>
+      <button class="pill ${S.rosterType === 'society' ? 'on' : ''}" data-a="rtype" data-v="society">Societies</button>
+    </div>
+
+    <div class="search"><input id="rosterQ" placeholder="Search team, club, society or ID" value="${esc(S.rosterQ)}"></div>
+
+    ${list.map(e => `
+      <div class="sec">
+        <div class="list-row" style="padding-top:0">
+          <div class="sq">${esc(initials(e.name))}</div>
+          <div class="grow">
+            <h2 style="margin:0">${esc(e.name)}</h2>
+            <div class="sub">${esc(e.subLabel)} · ID: ${esc(e.id)}</div>
+          </div>
+          <button class="btn small" data-a="plan-for" data-v="${esc(e.id)}">+ Fixture</button>
+        </div>
+        <div class="row2"><span>Venue & Schedule</span><b>${esc(venueLabel(e.venue))} · ${esc((e.training_days || []).join('/'))} ${esc(e.training_time)}</b></div>
+        <div class="row2"><span>Staff / Coach</span><b>${esc(e.officials.map(staffLabel).join(', ') || 'TBA')}</b></div>
+        <div class="row2"><span>Captain / Vice</span><b>${esc(e.captain ? studentLabel(e.captain) : '—')}${e.vice_captain ? ' / ' + esc(studentLabel(e.vice_captain)) : ''}</b></div>
+        <div style="margin-top:8px">
+          <div class="sub" style="font-weight:700;margin-bottom:4px">ACTIVE ROSTER (${e.members.length})</div>
+          <div>${e.members.map(m => `<span class="tag ${m.role !== 'member' ? 'ok' : ''}">${esc(m.student_id)}${m.role !== 'member' ? ' ★' : ''}</span>`).join('')}</div>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+/* ============================================================
+   VIEW 4: LEAGUE & COMPETITION STANDINGS
+   ============================================================ */
+function viewStandings() {
+  const isHouse = S.standScope === 'inter_house';
+  const fixtures = getAllFixtures().filter(f => f.scope === S.standScope && f.status === 'completed');
+
+  const table = new Map();
+  const ensure = name => {
+    if (!table.has(name)) table.set(name, { name, p: 0, w: 0, d: 0, l: 0, pts: 0 });
+    return table.get(name);
+  };
+
+  if (isHouse) getHouses().forEach(h => ensure(h.name));
+
+  fixtures.forEach(f => {
+    const hs = Number(f.home_score), as = Number(f.away_score);
+    if (isNaN(hs) || isNaN(as)) return;
+    const hRow = ensure(f.home_side);
+    const aRow = ensure(f.away_side);
+    hRow.p++; aRow.p++;
+    if (hs > as) { hRow.w++; hRow.pts += 3; aRow.l++; }
+    else if (as > hs) { aRow.w++; aRow.pts += 3; hRow.l++; }
+    else { hRow.d++; aRow.d++; hRow.pts += 1; aRow.pts += 1; }
+  });
+
+  const rows = [...table.values()].sort((a, b) => b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name));
+
+  return `
+    <h1 class="pagetitle">Standings & Tables</h1>
+    <div class="seg">
+      <button data-a="stscope" data-v="inter_house" class="${isHouse ? 'on' : ''}">Inter-House Table</button>
+      <button data-a="stscope" data-v="inter_school" class="${!isHouse ? 'on' : ''}">Inter-School Record</button>
+    </div>
+
+    <div class="sec">
+      <h2>${isHouse ? 'Combined Inter-House League Table' : 'Inter-School Match Record'}</h2>
+      <p class="hint">Calculated automatically from completed fixtures (Win = 3 pts, Draw = 1 pt).</p>
+      <table class="tbl">
+        <thead>
+          <tr><th>#</th><th>Team / House</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">PTS</th></tr>
+        </thead>
+        <tbody>
+          ${rows.map((r, idx) => `<tr>
+            <td><b>${idx + 1}</b></td>
+            <td><b>${esc(r.name)}</b></td>
+            <td class="num">${r.p}</td>
+            <td class="num">${r.w}</td>
+            <td class="num">${r.d}</td>
+            <td class="num">${r.l}</td>
+            <td class="num"><b>${r.pts}</b></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* ============================================================
+   VIEW 5: DATA FOLDER LOADER & JSON BACKUP
+   ============================================================ */
+function viewData() {
+  const ents = getEntities();
+  const files = Object.keys(S.files).sort();
+  return `
+    <h1 class="pagetitle">School Data & Export</h1>
+    <div class="sec">
+      <h2>Load School JSON Folder</h2>
+      <p class="hint">Select your school data folder containing <code>Clubs.json</code>, <code>sports_teams.json</code>, <code>students.json</code>, <code>teachers.json</code>, <code>houses.json</code>, and <code>venues.json</code>.</p>
+      <div class="btn-row">
+        <button class="btn" data-a="folder">Load Data Folder</button>
+        <button class="btn ghost" data-a="export">Export fixtures.json</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${ents.filter(e => e.activity_type === 'sports').length}</b><span>Teams</span></div>
+        <div class="stat"><b>${ents.filter(e => e.activity_type === 'club').length}</b><span>Clubs</span></div>
+        <div class="stat"><b>${ents.filter(e => e.activity_type === 'society').length}</b><span>Societies</span></div>
+        <div class="stat"><b>${getAllFixtures().length}</b><span>Fixtures</span></div>
+      </div>
+      ${files.length ? files.map(f => `<div class="list-row"><div class="grow"><b>${esc(f)}.json</b></div><span class="tag ok">Loaded</span></div>`).join('') : '<div class="sub">Currently running with pre-loaded Clubs.json & sports_teams.json catalog.</div>'}
+    </div>
+
+    <div class="sec">
+      <h2>Reset Planner</h2>
+      <button class="btn danger" data-a="clear">Clear Local Fixtures & Files</button>
+    </div>
+  `;
+}
+
+/* ============================================================
+   ACTIONS & EVENT WIRING
+   ============================================================ */
+async function saveFixture() {
+  const ent = entityById($('bEntity').value);
+  const houses = getHouses();
+  const home = $('bHome').value.trim();
+  const away = $('bAway').value.trim();
+  const hObj = houses.find(h => h.name === home);
+  const aObj = houses.find(h => h.name === away);
+
+  const item = {
+    fixture_id: 'FIX-' + Date.now().toString(36).toUpperCase(),
+    title: $('bTitle').value.trim() || `${home} vs ${away}`,
+    scope: $('bScope').value,
+    activity_type: $('bType').value,
+    entity_id: ent.id,
+    format: $('bFormat').value,
+    division: ent.division,
+    home_side: home,
+    away_side: away,
+    home_color: hObj ? hObj.color : '#4b2e21',
+    away_color: aObj ? aObj.color : '#1f5a8a',
+    date: $('bDate').value || todayISO(),
+    start_time: $('bStart').value || '15:00',
+    end_time: $('bEnd').value || '16:15',
+    venue_id: $('bVenue').value,
+    official_id: $('bOfficial').value,
+    squad_ids: [...S.pickedSquad],
+    status: 'scheduled',
+    home_score: '',
+    away_score: '',
+    winner: '',
+    notes: $('bNotes').value.trim()
+  };
+
+  S.localFixtures.push(item);
+  await tx('readwrite', s => s.put(item, 'fx:' + item.fixture_id));
+  S.schedSeg = 'upcoming';
+  goTab('schedule');
+  toast('Fixture published to schedule', 'success');
+}
+
+async function generateRoundRobin() {
+  const ent = entityById($('bEntity').value);
+  const houses = getHouses();
+  if (houses.length < 2) { toast('Need at least 2 houses', 'error'); return; }
+  const startDate = new Date(($('bDate').value || todayISO()) + 'T12:00:00');
+  const pairs = [];
+  for (let i = 0; i < houses.length; i++) {
+    for (let j = i + 1; j < houses.length; j++) {
+      pairs.push([houses[i], houses[j]]);
+    }
+  }
+  for (let idx = 0; idx < pairs.length; idx++) {
+    const [h1, h2] = pairs[idx];
+    const d = new Date(startDate.getTime() + idx * 7 * 86400000);
+    const iso = d.toISOString().slice(0, 10);
+    const item = {
+      fixture_id: 'FIX-RR-' + Date.now().toString(36).toUpperCase() + '-' + (idx + 1),
+      title: `${ent.name} · Match ${idx + 1}: ${h1.name} vs ${h2.name}`,
+      scope: 'inter_house',
+      activity_type: ent.activity_type,
+      entity_id: ent.id,
+      format: 'Round-Robin League',
+      division: ent.division,
+      home_side: h1.name,
+      away_side: h2.name,
+      home_color: h1.color,
+      away_color: h2.color,
+      date: iso,
+      start_time: $('bStart').value || '15:00',
+      end_time: $('bEnd').value || '16:15',
+      venue_id: $('bVenue').value,
+      official_id: $('bOfficial').value,
+      squad_ids: [],
+      status: 'scheduled',
+      home_score: '',
+      away_score: '',
+      winner: '',
+      notes: $('bNotes').value.trim()
+    };
+    S.localFixtures.push(item);
+    await tx('readwrite', s => s.put(item, 'fx:' + item.fixture_id));
+  }
+  S.schedSeg = 'upcoming';
+  goTab('schedule');
+  toast(`Generated ${pairs.length} round-robin fixtures`, 'success');
+}
+
+async function saveResult(id) {
+  const f = getAllFixtures().find(x => x.fixture_id === id);
+  if (!f) return;
+  f.home_score = $('resHome').value.trim();
+  f.away_score = $('resAway').value.trim();
+  f.winner = $('resWin').value.trim();
+  f.status = 'completed';
+  if (!S.localFixtures.some(x => x.fixture_id === id)) S.localFixtures.push(f);
+  await tx('readwrite', s => s.put(f, 'fx:' + f.fixture_id));
+  render();
+  toast('Official result saved', 'success');
+}
+
+async function importFolder(input) {
+  const list = [...input.files];
+  input.value = '';
+  if (!list.length) return;
+  let n = 0;
+  for (const f of list) {
+    if (f.name.startsWith('.') || !/\.json$/i.test(f.name)) continue;
+    try {
+      const obj = JSON.parse(await f.text());
+      const key = f.name.replace(/\.json$/i, '');
+      S.files[key] = obj;
+      await tx('readwrite', s => s.put(obj, 'file:' + key));
+      n++;
+    } catch (e) {}
+  }
+  render();
+  toast(`Loaded ${n} JSON file(s)`, 'success');
+}
+
+function exportFixtures() {
+  const payload = { fixtures: getAllFixtures(), exported_at: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `fixtures_${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('fixtures.json downloaded', 'success');
+}
+
+async function clearAll() {
+  if (!confirm('Remove all locally created fixtures and uploaded JSON files?')) return;
+  await tx('readwrite', s => s.clear());
+  S.files = {};
+  S.localFixtures = [];
+  goTab('schedule');
+  toast('Planner reset');
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el) return;
+  const a = el.dataset.a, v = el.dataset.v;
+  switch (a) {
+    case 'tab': return goTab(v);
+    case 'back': return goBack();
+    case 'open-fx': return openFixture(v);
+    case 'sseg': S.schedSeg = v; return render();
+    case 'fscope': S.scopeFilter = v; return render();
+    case 'ftype': S.typeFilter = v; return render();
+    case 'fmode': S.formMode = v; return render();
+    case 'rtype': S.rosterType = v; return render();
+    case 'stscope': S.standScope = v; return render();
+    case 'plan-for': {
+      const ent = entityById(v);
+      S.formType = ent.activity_type;
+      S.formEntity = ent.id;
+      S.pickedSquad = new Set([ent.captain, ent.vice_captain].filter(Boolean));
+      return goTab('builder');
+    }
+    case 'toggle-sq': {
+      if (S.pickedSquad.has(v)) S.pickedSquad.delete(v);
+      else S.pickedSquad.add(v);
+      return render();
+    }
+    case 'save-fx': return saveFixture();
+    case 'gen-rr': return generateRoundRobin();
+    case 'save-result': return saveResult(v);
+    case 'folder': return $('folderInput').click();
+    case 'export': return exportFixtures();
+    case 'clear': return clearAll();
+  }
+});
+
+document.addEventListener('change', e => {
+  const ch = e.target.dataset.change;
+  if (!ch) return;
+  if (ch === 'bscope') { S.formScope = e.target.value; render(); }
+  else if (ch === 'btype') { S.formType = e.target.value; S.pickedSquad.clear(); render(); }
+  else if (ch === 'bentity') {
+    S.formEntity = e.target.value;
+    const ent = entityById(S.formEntity);
+    S.pickedSquad = new Set([ent.captain, ent.vice_captain].filter(Boolean));
+    render();
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'rosterQ') {
+    S.rosterQ = e.target.value;
+    const pos = e.target.selectionStart;
+    render();
+    const inp = $('rosterQ');
+    if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+  }
+});
+
+$('folderInput').addEventListener('change', e => importFolder(e.target));
+
+(async function init() {
+  try { await loadAll(); } catch (e) {}
+  render();
+})();
+</script>
+</body>
+</html>

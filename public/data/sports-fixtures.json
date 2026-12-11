@@ -1,0 +1,24 @@
+{
+  "term_id": "TERM-2027-2",
+  "academic_year_id": "AY-2027",
+  "fixtures": [
+    {"fixture_id":"FIX-FB-001","team_id":"TEAM-FOOTBALL","sport":"Football","date":"2027-05-15","day":"Saturday","time":"09:00","home_away":"home","opponent":"Notwane Primary School","venue":"ROOM-PLAY","competition":"Gaborone Primary Football League","status":"scheduled"},
+    {"fixture_id":"FIX-FB-002","team_id":"TEAM-FOOTBALL","sport":"Football","date":"2027-05-29","day":"Saturday","time":"09:30","home_away":"away","opponent":"Maruapula Primary School","venue":"Maruapula Primary Grounds","competition":"Gaborone Primary Football League","status":"scheduled"},
+    {"fixture_id":"FIX-FB-003","team_id":"TEAM-FOOTBALL","sport":"Football","date":"2027-06-12","day":"Saturday","time":"09:00","home_away":"home","opponent":"Broadhurst Primary School","venue":"ROOM-PLAY","competition":"Gaborone Primary Football League","status":"scheduled"},
+    {"fixture_id":"FIX-FB-004","team_id":"TEAM-FOOTBALL","sport":"Football","date":"2027-07-03","day":"Saturday","time":"10:00","home_away":"away","opponent":"Gaborone West Primary School","venue":"Gaborone West Primary Grounds","competition":"Gaborone Primary Football League","status":"scheduled"},
+    {"fixture_id":"FIX-FB-005","team_id":"TEAM-FOOTBALL","sport":"Football","date":"2027-07-17","day":"Saturday","time":"09:00","home_away":"home","opponent":"Tlokweng Central Primary School","venue":"ROOM-PLAY","competition":"Gaborone Primary Football League","status":"scheduled"},
+
+    {"fixture_id":"FIX-NB-001","team_id":"TEAM-NETBALL","sport":"Netball","date":"2027-05-22","day":"Saturday","time":"09:00","home_away":"home","opponent":"Notwane Primary School","venue":"ROOM-PLAY","competition":"Gaborone Primary Netball League","status":"scheduled"},
+    {"fixture_id":"FIX-NB-002","team_id":"TEAM-NETBALL","sport":"Netball","date":"2027-06-05","day":"Saturday","time":"09:30","home_away":"away","opponent":"Maruapula Primary School","venue":"Maruapula Primary Courts","competition":"Gaborone Primary Netball League","status":"scheduled"},
+    {"fixture_id":"FIX-NB-003","team_id":"TEAM-NETBALL","sport":"Netball","date":"2027-06-26","day":"Saturday","time":"09:00","home_away":"home","opponent":"Broadhurst Primary School","venue":"ROOM-PLAY","competition":"Gaborone Primary Netball League","status":"scheduled"},
+    {"fixture_id":"FIX-NB-004","team_id":"TEAM-NETBALL","sport":"Netball","date":"2027-07-10","day":"Saturday","time":"10:00","home_away":"away","opponent":"Gaborone North Primary School","venue":"Gaborone North Primary Courts","competition":"Gaborone Primary Netball League","status":"scheduled"},
+
+    {"fixture_id":"FIX-ATH-001","team_id":"TEAM-ATHLETICS","sport":"Athletics","date":"2027-05-08","day":"Saturday","time":"08:00-13:00","home_away":"home","opponent":"Inter-House (internal)","venue":"ROOM-PLAY","competition":"Ethan Inter-House Athletics Day","status":"scheduled","is_internal":true},
+    {"fixture_id":"FIX-ATH-002","team_id":"TEAM-ATHLETICS","sport":"Athletics","date":"2027-07-24","day":"Saturday","time":"08:00-15:00","home_away":"away","opponent":"Gaborone District Primary Schools","venue":"SSKB Stadium","competition":"Gaborone District Athletics Championships","status":"scheduled"},
+
+    {"fixture_id":"FIX-CH-001","team_id":"TEAM-CHESS","sport":"Chess","date":"2027-05-19","day":"Wednesday","time":"14:00-17:00","home_away":"away","opponent":"St Joseph's College","venue":"St Joseph's College, Gaborone","competition":"Gaborone Schools Chess League — Round 1","status":"scheduled"},
+    {"fixture_id":"FIX-CH-002","team_id":"TEAM-CHESS","sport":"Chess","date":"2027-06-09","day":"Wednesday","time":"14:00-17:00","home_away":"home","opponent":"Maru a Pula School","venue":"ROOM-LIB","competition":"Gaborone Schools Chess League — Round 2","status":"scheduled"}
+  ],
+  "results_recorded": [],
+  "totals": {"fixtures": 13, "football": 5, "netball": 4, "athletics": 2, "chess": 2, "term_id": "TERM-2027-2"}
+}

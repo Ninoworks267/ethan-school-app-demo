@@ -1,0 +1,16 @@
+{
+  "schedules": [
+    {"schedule_id":"CS-001","club_id":"CLB-CHESS","day":"Tuesday","start_time":"14:15","end_time":"15:30","duration_minutes":75,"room_id":"ROOM-LIB","term_id":"TERM-2027-2","recurring":"weekly","notes":"Sessions suspended during Term 2 exam weeks (Jul 19-30)."},
+    {"schedule_id":"CS-002","club_id":"CLB-DEBATE","day":"Wednesday","start_time":"14:15","end_time":"15:30","duration_minutes":75,"room_id":"ROOM-401","term_id":"TERM-2027-2","recurring":"weekly"},
+    {"schedule_id":"CS-003","club_id":"CLB-SPELL","day":"Thursday","start_time":"14:15","end_time":"15:30","duration_minutes":75,"room_id":"ROOM-LIB","term_id":"TERM-2027-2","recurring":"weekly"},
+    {"schedule_id":"CS-004","club_id":"CLB-GARDEN","day":"Friday","start_time":"14:15","end_time":"15:45","duration_minutes":90,"room_id":null,"meeting_area":"School garden plot (south of ROOM-PLAY)","term_id":"TERM-2027-2","recurring":"weekly","weather_dependent":true,"fallback_room_id":"ROOM-SCI","fallback_note":"In heavy rain, session runs as indoor theory in ROOM-SCI."},
+    {"schedule_id":"CS-005","club_id":"CLB-MUSIC","day":"Tuesday","start_time":"14:15","end_time":"15:30","duration_minutes":75,"room_id":"ROOM-HALL","term_id":"TERM-2027-2","recurring":"weekly","group":"Senior Choir (Std 4-7)"},
+    {"schedule_id":"CS-006","club_id":"CLB-MUSIC","day":"Thursday","start_time":"14:15","end_time":"15:30","duration_minutes":75,"room_id":"ROOM-HALL","term_id":"TERM-2027-2","recurring":"weekly","group":"Junior Choir (Reception - Std 3)"},
+    {"schedule_id":"CS-007","club_id":"CLB-ART","day":"Wednesday","start_time":"14:15","end_time":"16:00","duration_minutes":105,"room_id":"ROOM-301","term_id":"TERM-2027-2","recurring":"weekly","notes":"Extended 105-minute session; learners bring their own sketchbook."}
+  ],
+  "clash_notes": {
+    "no_overlap_check": "No student is enrolled in two clubs meeting on the same day at the same time. Verified against club_memberships.json.",
+    "room_check": "No club shares a room on the same day at the same time. ROOM-LIB used Tue (Chess) and Thu (Spelling); ROOM-HALL used Tue + Thu (Music split by age group); ROOM-301 used Wed only; ROOM-401 used Wed only."
+  },
+  "totals": {"schedules": 7, "term_id": "TERM-2027-2"}
+}

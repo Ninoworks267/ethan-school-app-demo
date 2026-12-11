@@ -1,0 +1,740 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>School Arena</title>
+<style>
+:root{
+  --paper:#f4f5f2; --surface:#ffffff; --ink:#181b19; --muted:#6b716d;
+  --line:#e2e5e0; --accent:#1f6b59; --accent-soft:#e2eee9;
+  --warn:#a4472f; --nav:#181b19; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.app{max-width:520px;margin:0 auto;min-height:100vh}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding-block:14px 10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:24px;line-height:1.15;margin:2px 0 0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:18px;margin:0;font-weight:700}
+h3{font-size:15px;margin:0;font-weight:650}
+main{padding-block:8px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pstack{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-width:0}
+.row{display:flex;gap:12px;align-items:center;min-width:0}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted);font-size:13px}
+.sq{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:15px;overflow:hidden;padding:0}
+.sq img{width:100%;height:100%;object-fit:cover;display:block}
+.sq.md{width:56px;height:56px;flex-basis:56px;border-radius:14px;font-size:16px}
+.sq.lg{width:68px;height:68px;flex-basis:68px;font-size:22px;border-radius:18px}
+.pcard{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0;text-align:left}
+.pcard .txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.pcard .side{flex:0 0 auto}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;padding:3px 9px;border-radius:999px;background:#eef0ec;color:var(--ink);font-weight:550}
+.tag.on{background:var(--accent);color:#fff}
+.tag.warn{background:#f6e6e1;color:var(--warn)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{flex:1 1 auto;min-height:44px;border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:600;font-size:14px;background:#eceee9;color:var(--ink);cursor:pointer;text-align:center}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.danger{background:#f6e6e1;color:var(--warn)}
+.btn.block{display:block;width:100%}
+.btn.sm-btn,.sm-btn{flex:0 0 auto;min-height:36px;padding:6px 10px;font-size:13px}
+.upload{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;border-radius:12px;background:#eceee9;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer;flex:0 0 auto}
+.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:0;margin:0;padding:0;border:0}
+.back{display:block;width:100%;margin-top:20px;min-height:52px;border:1px solid var(--line);background:var(--surface);border-radius:14px;font-family:inherit;font-weight:600;font-size:15px;color:var(--ink);cursor:pointer}
+.back:active,.btn:active{opacity:.8}
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+details.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;font-weight:600}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"";flex:0 0 8px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s ease}
+details.acc[open] summary::after{transform:rotate(-135deg)}
+details.acc .acc-body{padding:0 14px 14px}
+label.f{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2>*{min-width:0}
+@media(max-width:360px){.grid2{grid-template-columns:1fr}}
+.err,.ok{border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.err{background:#f6e6e1;color:var(--warn)}
+.ok{background:var(--accent-soft);color:var(--accent)}
+.seg{display:flex;background:#e7eae5;border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border:0;background:transparent;border-radius:11px;font-family:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0002}
+.kv{display:grid;grid-template-columns:92px 1fr;gap:8px 10px;font-size:14px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;margin-top:8px}
+table.st{width:100%;border-collapse:collapse;font-size:13px}
+table.st th,table.st td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.st th:first-child,table.st td:first-child{text-align:left;white-space:normal;min-width:110px}
+.matchup{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:12px}
+.matchup>div{min-width:0}
+.matchup .side{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.matchup .side.r{text-align:right}
+.box{background:#f1f3ef;border-radius:12px;padding:6px 12px;font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;text-align:center;min-width:64px}
+.vs{font-size:12px;color:var(--muted);text-align:center}
+.list-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;min-width:0}
+.list-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.list-row:last-child{border-bottom:0}
+.empty{text-align:center;padding:26px 16px;color:var(--muted);background:var(--surface);border:1px dashed #cdd3ca;border-radius:var(--radius)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fff}
+.pick input{width:20px;height:20px;min-height:0;flex:0 0 20px;margin:2px 0 0;padding:0}
+.pick .txt{min-width:0;overflow-wrap:anywhere}
+nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--nav);border-radius:22px 22px 0 0;display:flex;justify-content:space-around;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:20}
+nav.bottom button{flex:1;height:52px;margin:0 6px;border:0;border-radius:14px;background:transparent;opacity:.5;display:grid;place-items:center;cursor:pointer}
+nav.bottom button.on{opacity:1;background:rgba(255,255,255,.14)}
+nav.bottom svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="eyebrow">School Arena</div>
+    <h1 id="title">Find a challenge</h1>
+  </header>
+  <main id="view"></main>
+</div>
+
+<nav class="bottom" aria-label="Main">
+  <button type="button" data-nav="discover" aria-label="Find a challenge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+  <button type="button" data-nav="matches" aria-label="Matches"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button>
+  <button type="button" data-nav="leagues" aria-label="Leagues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13v4M8.5 20h7M9.5 17h5"/></svg></button>
+  <button type="button" data-nav="myteams" aria-label="My teams"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16.5 14.2a5 5 0 0 1 4.5 5.3"/></svg></button>
+</nav>
+
+<script src="../../shared/scripts/portrait-pool.js"></script>
+<script>
+const ACTIVITIES=[
+ {id:'TEAM-FOOTBALL',name:'Football',kind:'Sport',roles:['GK','CB','LB','RB','CDM','CM','CAM','LW','RW','ST','CF']},
+ {id:'TEAM-NETBALL',name:'Netball',kind:'Sport',roles:['GS','GA','WA','C','WD','GD','GK']},
+ {id:'TEAM-ATHLETICS',name:'Athletics',kind:'Sport',roles:['100m','200m','400m','800m','1500m','Hurdles','Relays','Long jump','Triple jump','High jump','Shot put','Discus','Javelin']},
+ {id:'TEAM-CHESS',name:'Chess Team',kind:'Sport',roles:['Board 1','Board 2','Board 3','Board 4','Board 5','Board 6','Reserve','Rapid','Blitz','Ladder']},
+ {id:'TEAM-BASKETBALL',name:'Basketball',kind:'Sport',roles:['PG','SG','SF','PF','C']},
+ {id:'TEAM-VOLLEYBALL',name:'Volleyball',kind:'Sport',roles:['Setter','Outside Hitter','Opposite','Middle Blocker','Libero']},
+ {id:'TEAM-HOCKEY',name:'Field Hockey',kind:'Sport',roles:['Goalkeeper','Sweeper','Full Back','Half Back','Inside Forward','Striker','Wing Forward']},
+ {id:'TEAM-CRICKET',name:'Cricket',kind:'Sport',roles:['Opening Batter','Middle-Order Batter','Finisher','Fast Bowler','Spin Bowler','Wicket-Keeper','All-Rounder']},
+ {id:'TEAM-RUGBY',name:'Rugby',kind:'Sport',roles:['Prop','Hooker','Lock','Flanker','Number 8','Scrum-Half','Fly-Half','Centre','Wing','Fullback']},
+ {id:'TEAM-RACQUET-TARGET',name:'Racquet & Target',kind:'Sport',roles:['Tennis','Badminton','Table Tennis','Squash','Archery']},
+ {id:'CLB-CHESS',name:'Chess Club',kind:'Club',roles:['Player','Rules teacher','Host','Tournament organiser']},
+ {id:'CLB-DEBATE',name:'Debate & Public Speaking',kind:'Club',roles:['First speaker','Second speaker','Whip','Researcher','Chair','Timekeeper']},
+ {id:'CLB-SPELL',name:'Spelling Bee',kind:'Club',roles:['Competitor','Etymology lead','Pronouncer','Recorder']},
+ {id:'CLB-GARDEN',name:'Young Gardeners',kind:'Club',roles:['Crop steward','Compost','Irrigation','Tool safety','Harvest log']},
+ {id:'CLB-MUSIC',name:'Choir & Marimba',kind:'Club',roles:['Voice section','Instrument','Percussion','Section leader','Librarian']},
+ {id:'CLB-ART',name:'Creative Art',kind:'Club',roles:['Illustration','Painting','3D craft','Exhibition','Studio care']},
+ {id:'CLB-DRAMA',name:'Drama & Spoken Word',kind:'Club',roles:['Actor','Director','Writer','Stage manager','Lighting/sound']},
+ {id:'CLB-READING',name:'Reading & Writing',kind:'Club',roles:['Discussion leader','Reviewer','Writer','Newsletter editor']},
+ {id:'CLB-MEDIA',name:'Photography & Media',kind:'Club',roles:['Event photographer','Portrait photographer','Editor','Archivist','Layout']},
+ {id:'CLB-GAMES',name:'Board Games',kind:'Club',roles:['Player','Rules teacher','Host','Tournament organiser']},
+ {id:'SOC-STEM',name:'STEM & Robotics',kind:'Society',roles:['Hardware','Programming','Testing','Project presentation']},
+ {id:'SOC-ECO',name:'Eco & Sustainability',kind:'Society',roles:['Recycling','Biodiversity','Campaigns','Field action']},
+ {id:'SOC-SCIENCE',name:'Science & Inquiry',kind:'Society',roles:['Experiment design','Lab recording','Research','Demonstrations']},
+ {id:'SOC-SERVICE',name:'Community Service',kind:'Society',roles:['Outreach','Volunteering','Finance','Communications']},
+ {id:'SOC-ENTERPRISE',name:'Enterprise & Finance',kind:'Society',roles:['Product design','Budgeting','Marketing','Operations']},
+ {id:'SOC-HISTORY',name:'History & Heritage',kind:'Society',roles:['Archives','Cultural showcase','Timelines','Artefact research']},
+ {id:'SOC-MUN',name:'Model UN',kind:'Society',roles:['Delegate','Policy researcher','Resolution coordinator','Chair']},
+ {id:'SOC-WELLNESS',name:'Health & Wellness',kind:'Society',roles:['Peer wellness','Active-break advocacy','Safety awareness']}
+];
+const AGE_GROUPS=[{id:'Under 10',max:9},{id:'Under 12',max:11},{id:'Under 14',max:13},{id:'Under 16',max:15},{id:'Under 18',max:17},{id:'Open',max:null}];
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const KIND_LABEL={Sport:'Sports',Club:'Clubs',Society:'Societies'};
+const TODAY='2026-12-04';
+const KEY='school-arena-v2';
+const TITLES={discover:'Find a challenge',matches:'Matches',leagues:'Leagues',myteams:'My teams',team:'Team profile',media:'Logo and photos',register:'Register a team',challenge:'Send a challenge',report:'Match result',league:'League',newLeague:'New league'};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const act=id=>ACTIVITIES.find(a=>a.id===id)||ACTIVITIES[0];
+const team=id=>S.teams.find(t=>t.id===id);
+const ageMax=g=>{const a=AGE_GROUPS.find(x=>x.id===g);return a?a.max:null;};
+const initials=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const compatible=(a,b)=>a.activityId===b.activityId&&a.ageGroup===b.ageGroup;
+const fmtDate=(d,t)=>{if(!d)return 'Date to be set';const s=new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});return t?s+' · '+t:s;};
+const actOptions=sel=>['Sport','Club','Society'].map(k=>`<optgroup label="${KIND_LABEL[k]}">${ACTIVITIES.filter(a=>a.kind===k).map(a=>`<option value="${a.id}"${a.id===sel?' selected':''}>${esc(a.name)}</option>`).join('')}</optgroup>`).join('');
+const ageOpts=sel=>AGE_GROUPS.map(g=>`<option${g.id===sel?' selected':''}>${g.id}</option>`).join('');
+
+/* ---------- Images ---------- */
+function avatar(src,text,cls='',kind='player'){
+  if(!src&&window.EthanPortraits)src=kind==='team'?EthanPortraits.team(text):EthanPortraits.player(text);
+  return src?`<div class="sq ${cls}"><img src="${esc(src)}" alt=""></div>`:`<div class="sq ${cls}">${esc(initials(text))}</div>`;
+}
+function upload(label,attrs){
+  return `<label class="upload">${esc(label)}<input type="file" accept="image/*" ${attrs}></label>`;
+}
+function readImage(file,cb){
+  if(!file||!file.type.startsWith('image/')){ui.msg={type:'err',text:'Choose an image file (JPG, PNG or similar).'};render();return;}
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const size=256,c=document.createElement('canvas');
+      c.width=size;c.height=size;
+      const s=Math.min(img.width,img.height),sx=(img.width-s)/2,sy=(img.height-s)/2;
+      c.getContext('2d').drawImage(img,sx,sy,s,s,0,0,size,size);
+      cb(c.toDataURL('image/jpeg',0.82));
+    };
+    img.onerror=()=>{ui.msg={type:'err',text:'That image could not be read. Try another file.'};render();};
+    img.src=r.result;
+  };
+  r.readAsDataURL(file);
+}
+function applyUpload(kind,tid,pid,url){
+  if(kind==='logo'){captureDraft();draft.logo=url;render();return;}
+  if(kind==='pPhoto'){captureDraft();draft.form.pPhoto=url;render();return;}
+  const t=team(tid);if(!t)return;
+  if(kind==='team-logo')t.logo=url;
+  else if(kind==='player-photo'){const p=t.players.find(x=>x.id===pid);if(p)p.photo=url;}
+  save();render();
+}
+
+/* ---------- Storage ---------- */
+function seed(){
+  return {
+    seeded:true,
+    leagues:[],
+    teams:[
+      {id:'t1',mine:true,name:'MaP U17 Lions',school:'Maru-a-Pula School',town:'Gaborone',activityId:'TEAM-FOOTBALL',ageGroup:'Under 18',coach:'K. Seretse',captainId:'p1',venue:'Maru-a-Pula Pitch A',usualDay:'Wednesday',usualTime:'15:30',logo:'',players:[
+        {id:'p1',name:'Thabo M.',age:17,gender:'Boy',position:'ST',number:'9',photo:''},
+        {id:'p2',name:'Kago P.',age:16,gender:'Boy',position:'GK',number:'1',photo:''}]},
+      {id:'t2',mine:false,name:'GSS First XI',school:'Gaborone Senior Secondary',town:'Gaborone',activityId:'TEAM-FOOTBALL',ageGroup:'Under 18',coach:'B. Moyo',captainId:'p3',venue:'GSS Main Field',usualDay:'Saturday',usualTime:'09:00',logo:'',players:[
+        {id:'p3',name:'Neo K.',age:17,gender:'Boy',position:'CM',number:'8',photo:''},
+        {id:'p4',name:'Lesego T.',age:16,gender:'Boy',position:'LW',number:'11',photo:''}]},
+      {id:'t3',mine:false,name:'Serowe Knights',school:'Serowe Central Primary',town:'Serowe',activityId:'CLB-CHESS',ageGroup:'Under 12',coach:'T. Kgosi',captainId:'p5',venue:'Serowe Hall',usualDay:'Friday',usualTime:'14:00',logo:'',players:[
+        {id:'p5',name:'Bame D.',age:11,gender:'Boy',position:'Board 1',number:'',photo:''},
+        {id:'p6',name:'Onalenna M.',age:10,gender:'Girl',position:'Board 2',number:'',photo:''}]},
+      {id:'t4',mine:false,name:'Northern Stars',school:'Francistown SSS',town:'Francistown',activityId:'TEAM-NETBALL',ageGroup:'Under 16',coach:'L. Baitshepi',captainId:'p7',venue:'Francistown SSS Court',usualDay:'Thursday',usualTime:'16:00',logo:'',players:[
+        {id:'p7',name:'Keagile M.',age:15,gender:'Girl',position:'GS',number:'7',photo:''},
+        {id:'p8',name:'Lorato B.',age:15,gender:'Girl',position:'C',number:'3',photo:''}]}
+    ],
+    fixtures:[
+      {id:'f1',activityId:'TEAM-FOOTBALL',homeId:'t2',awayId:'t1',challengerId:'t2',date:'2026-12-12',time:'15:30',venue:'Maru-a-Pula Pitch A',notes:'Friendly 90-minute match. Bring match ball and bibs.',status:'proposed',homeScore:null,awayScore:null,summary:'',leagueId:null},
+      {id:'f2',activityId:'TEAM-FOOTBALL',homeId:'t1',awayId:'t2',challengerId:'t1',date:'2026-11-21',time:'15:30',venue:'Maru-a-Pula Pitch A',notes:'',status:'completed',homeScore:2,awayScore:1,summary:'Thabo M. scored both goals.',leagueId:null}
+    ]
+  };
+}
+function load(){
+  try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&Array.isArray(d.teams)&&Array.isArray(d.fixtures)&&Array.isArray(d.leagues))return d;}}catch(e){}
+  return seed();
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));return true;}
+  catch(e){ui.msg={type:'err',text:'Local storage is full. Remove some photos or use smaller images.'};return false;}
+}
+
+function newDraft(){return {logo:'',form:{activityId:'TEAM-FOOTBALL',ageGroup:'Under 14',usualDay:'Saturday',usualTime:'15:00'},players:[],error:''};}
+let ui={filters:{q:'',act:'',age:''},matchTab:'upcoming',msg:null,armed:false,lg:{name:'',activityId:'TEAM-FOOTBALL',ageGroup:'Under 16',picked:[]}};
+let stack=[{v:'discover',p:{}}];
+let draft=newDraft();
+const openSet=new Set(['add-player']);
+
+function acc(id,title,body){return `<details class="acc" data-acc="${esc(id)}"${openSet.has(id)?' open':''}><summary>${title}</summary><div class="acc-body">${body}</div></details>`;}
+
+/* ---------- Standings ---------- */
+function standings(lg){
+  const rows={};
+  lg.teamIds.forEach(id=>rows[id]={id,P:0,W:0,D:0,L:0,GF:0,GA:0,Pts:0});
+  S.fixtures.filter(f=>f.leagueId===lg.id&&f.status==='completed').forEach(f=>{
+    const h=rows[f.homeId],a=rows[f.awayId];if(!h||!a)return;
+    h.P++;a.P++;h.GF+=f.homeScore;h.GA+=f.awayScore;a.GF+=f.awayScore;a.GA+=f.homeScore;
+    if(f.homeScore>f.awayScore){h.W++;h.Pts+=3;a.L++;}
+    else if(f.homeScore<f.awayScore){a.W++;a.Pts+=3;h.L++;}
+    else{h.D++;a.D++;h.Pts++;a.Pts++;}
+  });
+  return Object.values(rows).sort((x,y)=>y.Pts-x.Pts||(y.GF-y.GA)-(x.GF-x.GA)||y.GF-x.GF);
+}
+
+/* ---------- Cards ---------- */
+function playerCard(p,isCaptain,extra){
+  return `<div class="pcard">${avatar(p.photo,p.name,'md')}
+    <div class="txt"><b>${p.number?'#'+esc(p.number)+' ':''}${esc(p.name)}</b>
+      <div class="muted">${esc(p.position)} · ${p.age} yrs${p.gender?' · '+esc(p.gender):''}${isCaptain?' · Captain':''}</div></div>
+    ${extra?`<div class="side">${extra}</div>`:''}
+  </div>`;
+}
+function teamCard(t,canChallenge){
+  const a=act(t.activityId);
+  return `<article class="card">
+    <div class="row">${avatar(t.logo,t.name,'','team')}
+      <div class="grow"><h3>${esc(t.name)}</h3><div class="muted">${esc(t.school)} · ${esc(t.town)}</div></div></div>
+    <div class="tags"><span class="tag">${esc(a.name)}</span><span class="tag">${esc(t.ageGroup)}</span><span class="tag">${t.players.length} players</span>${t.mine?'<span class="tag on">Yours</span>':''}</div>
+    <div class="btns"><button type="button" class="btn" data-go="team" data-id="${esc(t.id)}">View team</button>${canChallenge?`<button type="button" class="btn primary" data-go="challenge" data-id="${esc(t.id)}">Challenge</button>`:''}</div>
+  </article>`;
+}
+function discoverCards(){
+  const q=ui.filters.q.trim().toLowerCase();
+  const list=S.teams.filter(t=>!t.mine
+    &&(!ui.filters.act||t.activityId===ui.filters.act)
+    &&(!ui.filters.age||t.ageGroup===ui.filters.age)
+    &&(!q||(t.name+' '+t.school+' '+t.town).toLowerCase().includes(q)));
+  if(!list.length)return '<div class="empty">No teams match these filters yet.</div>';
+  return list.map(t=>teamCard(t,true)).join('');
+}
+function renderDiscoverList(){const el=document.getElementById('discoverList');if(el)el.innerHTML=discoverCards();}
+
+/* ---------- Views ---------- */
+function vDiscover(){
+  return `<div class="stack">
+    <section class="card">
+      <label class="f" for="q">Search</label>
+      <input id="q" type="search" data-filter="q" placeholder="Team, school or town" value="${esc(ui.filters.q)}">
+      <div class="grid2">
+        <div><label class="f" for="fa">Activity</label><select id="fa" data-filter="act"><option value="">All activities</option>${actOptions(ui.filters.act)}</select></div>
+        <div><label class="f" for="fg">Age group</label><select id="fg" data-filter="age"><option value="">All ages</option>${ageOpts(ui.filters.age)}</select></div>
+      </div>
+    </section>
+    <div id="discoverList" class="stack"></div>
+  </div>`;
+}
+
+function vMyTeams(){
+  const mine=S.teams.filter(t=>t.mine);
+  let h='<div class="stack">';
+  h+=mine.length?mine.map(t=>teamCard(t,false)).join(''):'<div class="empty">You have not registered a team yet.</div>';
+  h+='<button type="button" class="btn primary block" data-go="register">Register a team</button>';
+  if(S.seeded){
+    h+=acc('examples','Example data',`<p class="muted">Some teams here are examples so you can try the app. Erase them when you are ready to use your own teams.</p><button type="button" class="btn danger block" data-act="resetSample">${ui.armed?'Tap again to erase examples':'Erase example data'}</button>`);
+  }
+  return h+'</div>';
+}
+
+function vTeam(id){
+  const t=team(id);if(!t)return '<div class="empty">This team could not be found.</div>';
+  const a=act(t.activityId);
+  const captain=t.players.find(p=>p.id===t.captainId);
+  const fx=S.fixtures.filter(f=>(f.homeId===t.id||f.awayId===t.id)&&f.status!=='declined');
+  let h=`<div class="stack">
+    <section class="card">
+      <div class="row">${avatar(t.logo,t.name,'lg','team')}
+        <div class="grow"><div class="eyebrow">${esc(a.kind)} · ${esc(a.name)}</div><h2>${esc(t.name)}</h2><div class="muted">${esc(t.school)} · ${esc(t.town)}</div></div></div>
+      <div class="tags"><span class="tag">${esc(t.ageGroup)}</span>${t.mine?'<span class="tag on">Your team</span>':''}</div>
+    </section>
+    <section class="card">
+      <dl class="kv">
+        <dt>Coach</dt><dd>${esc(t.coach)}</dd>
+        <dt>Captain</dt><dd>${captain?esc(captain.name):'Not set'}</dd>
+        <dt>Venue</dt><dd>${esc(t.venue)}</dd>
+        <dt>Usual slot</dt><dd>${esc(t.usualDay)} · ${esc(t.usualTime)}</dd>
+      </dl>
+    </section>`;
+  if(t.mine) h+=`<button type="button" class="btn block" data-go="media" data-id="${esc(t.id)}">Edit logo and player photos</button>`;
+  h+=acc('squad-'+t.id,`Squad (${t.players.length})`,
+    t.players.length?`<div class="pstack">${t.players.map(p=>playerCard(p,p.id===t.captainId)).join('')}</div>`:'<p class="muted">No players listed.</p>');
+  h+=acc('pos-'+t.id,'Positions',
+    a.roles.map(r=>{const n=t.players.filter(p=>p.position===r).length;return `<div class="list-row"><span>${esc(r)}</span><span class="muted">${n?n+' filled':'Open'}</span></div>`;}).join(''));
+  h+=acc('fx-'+t.id,`Fixtures (${fx.length})`,
+    fx.length?fx.map(f=>{
+      const o=team(f.homeId===t.id?f.awayId:f.homeId);
+      const [my,their]=f.homeId===t.id?[f.homeScore,f.awayScore]:[f.awayScore,f.homeScore];
+      return `<div class="list-row"><span>vs ${esc(o?o.name:'Unknown')}</span><span class="muted">${f.status==='completed'?my+'–'+their:fmtDate(f.date,f.time)}</span></div>`;
+    }).join(''):'<p class="muted">No fixtures yet.</p>');
+  if(!t.mine) h+=`<button type="button" class="btn primary block" data-go="challenge" data-id="${esc(t.id)}">Challenge this team</button>`;
+  return h+'</div>';
+}
+
+function vMedia(id){
+  const t=team(id);
+  if(!t||!t.mine)return '<div class="empty">Only your own teams can be edited here.</div>';
+  const logo=`<section class="card">
+      <div class="eyebrow">Team logo</div>
+      <div class="row" style="margin-top:10px">${avatar(t.logo,t.name,'lg','team')}
+        <div class="grow"><div class="btns" style="margin-top:0">${upload(t.logo?'Change logo':'Add logo',`data-upload="team-logo" data-team="${esc(t.id)}"`)}${t.logo?`<button type="button" class="btn danger sm-btn" data-act="removeLogo" data-team="${esc(t.id)}">Remove</button>`:''}</div></div>
+      </div>
+    </section>`;
+  const players=t.players.length?t.players.map(p=>playerCard(p,p.id===t.captainId,
+      upload(p.photo?'Change':'Add photo',`data-upload="player-photo" data-team="${esc(t.id)}" data-id="${esc(p.id)}"`)
+      +(p.photo?` <button type="button" class="btn danger sm-btn" data-act="removePhoto" data-team="${esc(t.id)}" data-id="${esc(p.id)}">Remove</button>`:''))).join(''):'<div class="empty">Add players to the squad first.</div>';
+  return `<div class="stack">${logo}
+    <div class="eyebrow" style="margin:6px 2px 0">Player photos</div>
+    <div class="pstack">${players}</div>
+  </div>`;
+}
+
+function vChallenge(id){
+  const opp=team(id);if(!opp)return '<div class="empty">This team could not be found.</div>';
+  const mine=S.teams.filter(t=>t.mine&&compatible(t,opp));
+  const head=`<section class="card"><div class="eyebrow">Challenge</div><h2 style="margin-top:2px">${esc(opp.name)}</h2><div class="muted">${esc(act(opp.activityId).name)} · ${esc(opp.ageGroup)} · ${esc(opp.school)}</div></section>`;
+  if(!mine.length){
+    return `<div class="stack">${head}<div class="err">You need a team in ${esc(act(opp.activityId).name)} for ${esc(opp.ageGroup)} before you can challenge this team.</div><button type="button" class="btn primary block" data-go="register">Register a matching team</button></div>`;
+  }
+  return `<div class="stack">${head}
+    <form class="card" data-form="challenge">
+      <input type="hidden" name="oppId" value="${esc(opp.id)}">
+      <label class="f" for="cm">Your team</label>
+      <select id="cm" name="myTeamId">${mine.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} · ${esc(t.school)}</option>`).join('')}</select>
+      <div class="grid2">
+        <div><label class="f" for="cd">Date</label><input id="cd" name="date" type="date" min="${TODAY}" value="2026-12-12" required></div>
+        <div><label class="f" for="ct">Time</label><input id="ct" name="time" type="time" value="15:00" required></div>
+      </div>
+      <label class="f" for="cv">Venue</label>
+      <input id="cv" name="venue" value="${esc(mine[0].venue)}" required>
+      <label class="f" for="cn">Match notes</label>
+      <textarea id="cn" name="notes" placeholder="Format, equipment, meeting point…"></textarea>
+      <div class="btns"><button type="submit" class="btn primary block">Send challenge</button></div>
+    </form></div>`;
+}
+
+function fixtureCard(f){
+  const h=team(f.homeId),a=team(f.awayId);
+  const hn=h?h.name:'Unknown',an=a?a.name:'Unknown';
+  const a0=act(f.activityId);
+  const done=f.status==='completed';
+  const awayMine=!!(a&&a.mine);
+  let statusTag;
+  if(done) statusTag='<span class="tag on">Result</span>';
+  else if(f.status==='scheduled') statusTag='<span class="tag">Scheduled</span>';
+  else statusTag=awayMine?'<span class="tag warn">Needs reply</span>':'<span class="tag">Awaiting reply</span>';
+  const middle=done?`<div class="box">${f.homeScore}–${f.awayScore}</div>`:'<div class="vs">vs</div>';
+  let actions='';
+  if(f.status==='proposed'&&awayMine){
+    actions=`<button type="button" class="btn primary" data-act="accept" data-id="${esc(f.id)}">Accept</button><button type="button" class="btn" data-act="decline" data-id="${esc(f.id)}">Decline</button>`;
+  } else if(f.status==='scheduled'){
+    actions=`<button type="button" class="btn primary" data-go="report" data-id="${esc(f.id)}">Report result</button>`;
+  } else if(done){
+    actions=`<button type="button" class="btn" data-go="report" data-id="${esc(f.id)}">Edit result</button>`;
+  }
+  const details=acc('fd-'+f.id,'Details',
+    `<dl class="kv"><dt>Venue</dt><dd>${esc(f.venue||'To be confirmed')}</dd><dt>Activity</dt><dd>${esc(a0.name)}</dd>${f.leagueId?'<dt>Competition</dt><dd>League match</dd>':''}</dl>${f.notes?`<p class="muted">${esc(f.notes)}</p>`:''}${f.summary?`<p>${esc(f.summary)}</p>`:''}`);
+  return `<article class="card">
+    <div class="row" style="justify-content:space-between"><span class="muted">${esc(a0.name)} · ${esc(fmtDate(f.date,f.time))}</span>${statusTag}</div>
+    <div class="matchup"><div class="side">${esc(hn)}</div>${middle}<div class="side r">${esc(an)}</div></div>
+    ${details}
+    ${actions?`<div class="btns">${actions}</div>`:''}
+  </article>`;
+}
+
+function vMatches(){
+  const up=ui.matchTab==='upcoming';
+  const seg=`<div class="seg" role="tablist"><button type="button" data-act="tab" data-tab="upcoming" class="${up?'on':''}">Upcoming</button><button type="button" data-act="tab" data-tab="results" class="${up?'':'on'}">Results</button></div>`;
+  const list=S.fixtures
+    .filter(f=>up?(f.status==='proposed'||f.status==='scheduled'):f.status==='completed')
+    .sort((x,y)=>up?(x.date||'9999').localeCompare(y.date||'9999'):(y.date||'').localeCompare(x.date||''));
+  const body=list.length?list.map(fixtureCard).join(''):
+    (up?'<div class="empty">No upcoming matches yet.</div><button type="button" class="btn primary block" data-nav="discover">Find a challenge</button>':'<div class="empty">No results recorded yet.</div>');
+  return `<div class="stack">${seg}${body}</div>`;
+}
+
+function vLeagues(){
+  const list=S.leagues.length?S.leagues.map(lg=>{
+    const a=act(lg.activityId);
+    const fx=S.fixtures.filter(f=>f.leagueId===lg.id);
+    const done=fx.filter(f=>f.status==='completed').length;
+    return `<article class="card">
+      <div class="row"><div class="sq">${esc(initials(lg.name))}</div><div class="grow"><h3>${esc(lg.name)}</h3><div class="muted">${esc(a.name)} · ${esc(lg.ageGroup)}</div></div></div>
+      <div class="tags"><span class="tag">${lg.teamIds.length} teams</span><span class="tag">${done} of ${fx.length} results</span></div>
+      <div class="btns"><button type="button" class="btn" data-go="league" data-id="${esc(lg.id)}">Open league</button></div>
+    </article>`;
+  }).join(''):'<div class="empty">No leagues yet. Choose teams in the same activity and age group to run a round-robin league.</div>';
+  return `<div class="stack"><button type="button" class="btn primary block" data-go="newLeague">Create a league</button>${list}</div>`;
+}
+
+function vLeague(id){
+  const lg=S.leagues.find(x=>x.id===id);if(!lg)return '<div class="empty">This league could not be found.</div>';
+  const a=act(lg.activityId);
+  const rows=standings(lg);
+  const fx=S.fixtures.filter(f=>f.leagueId===lg.id);
+  const table=`<div class="table-wrap"><table class="st">
+    <thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td>${esc(team(r.id)?team(r.id).name:'Team')}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td><b>${r.Pts}</b></td></tr>`).join('')}</tbody>
+  </table></div>`;
+  const fixtures=fx.map(f=>{
+    const h=team(f.homeId),aw=team(f.awayId);
+    const res=f.status==='completed'?`<span class="tag on">${f.homeScore}–${f.awayScore}</span>`:`<button type="button" class="btn sm-btn" data-go="report" data-id="${esc(f.id)}">Enter result</button>`;
+    return `<div class="list-row"><span>${esc(h?h.name:'Team')} vs ${esc(aw?aw.name:'Team')}<br><span class="muted">${esc(fmtDate(f.date,f.time))}</span></span>${res}</div>`;
+  }).join('')||'<p class="muted">No matches in this league.</p>';
+  return `<div class="stack">
+    <section class="card">
+      <div class="eyebrow">${esc(a.name)} · ${esc(lg.ageGroup)}</div>
+      <h2 style="margin-top:2px">${esc(lg.name)}</h2>
+      <div class="muted" style="margin-top:4px">Win 3 points · Draw 1 point</div>
+      ${table}
+    </section>
+    ${acc('lg-fx-'+lg.id,`Matches (${fx.length})`,fixtures)}
+  </div>`;
+}
+
+function vNewLeague(){
+  const L=ui.lg;
+  const pool=S.teams.filter(t=>t.activityId===L.activityId&&t.ageGroup===L.ageGroup);
+  const list=pool.length?pool.map(t=>`<label class="pick"><input type="checkbox" data-pick="${esc(t.id)}"${L.picked.includes(t.id)?' checked':''}><span class="txt"><b>${esc(t.name)}</b><br><span class="muted">${esc(t.school)}</span></span></label>`).join(''):'<div class="muted">No teams in this activity and age group yet.</div>';
+  return `<form class="card" data-form="league">
+    <label class="f" for="ln">League name</label>
+    <input id="ln" name="name" value="${esc(L.name)}" placeholder="e.g. Gaborone U18 Football Cup" required>
+    <div class="grid2">
+      <div><label class="f" for="la">Activity</label><select id="la" name="activityId" data-live>${actOptions(L.activityId)}</select></div>
+      <div><label class="f" for="lg">Age group</label><select id="lg" name="ageGroup" data-live>${ageOpts(L.ageGroup)}</select></div>
+    </div>
+    <div class="section-title"><h3>Teams</h3><span class="muted">${L.picked.length} selected · at least 3</span></div>
+    <div class="stack" style="gap:8px">${list}</div>
+    <div class="btns"><button type="submit" class="btn primary block">Create league</button></div>
+  </form>`;
+}
+
+function vReport(id){
+  const f=S.fixtures.find(x=>x.id===id);if(!f)return '<div class="empty">This fixture could not be found.</div>';
+  const h=team(f.homeId),a=team(f.awayId);
+  return `<form class="card" data-form="report" data-id="${esc(f.id)}">
+    <p class="muted">${esc(act(f.activityId).name)} · ${esc(fmtDate(f.date,f.time))}</p>
+    <div class="grid2">
+      <div><label class="f" for="hs">${esc(h?h.name:'Home')}</label><input id="hs" name="homeScore" type="number" min="0" step="1" required value="${f.homeScore??''}"></div>
+      <div><label class="f" for="as">${esc(a?a.name:'Away')}</label><input id="as" name="awayScore" type="number" min="0" step="1" required value="${f.awayScore??''}"></div>
+    </div>
+    <label class="f" for="rs">Highlights and notes</label>
+    <textarea id="rs" name="summary" placeholder="Top scorers, key moments, or anything the other school should know">${esc(f.summary||'')}</textarea>
+    <div class="btns"><button type="submit" class="btn primary block">Publish result</button></div>
+  </form>`;
+}
+
+function vRegister(){
+  const F=draft.form;
+  const roles=act(F.activityId).roles;
+  const playerRows=draft.players.length
+    ?`<div class="pstack">${draft.players.map(p=>playerCard(p,p.id===F.captainId,`<button type="button" class="btn sm-btn" data-act="removePlayer" data-id="${esc(p.id)}">Remove</button>`)).join('')}</div>`
+    :'<p class="muted">No players added yet.</p>';
+  const captainOpts=draft.players.map(p=>`<option value="${esc(p.id)}"${p.id===F.captainId?' selected':''}>${esc(p.name)}</option>`).join('');
+  const addFields=`
+    <div class="row" style="margin-top:4px">${avatar(F.pPhoto,F.pName||'?','md')}
+      <div class="grow">${upload(F.pPhoto?'Change photo':'Add photo','data-upload="pPhoto"')}</div></div>
+    <label class="f" for="pName">Player name</label>
+    <input id="pName" name="pName" value="${esc(F.pName||'')}" placeholder="Full name">
+    <div class="grid2">
+      <div><label class="f" for="pAge">Age</label><input id="pAge" name="pAge" type="number" min="5" max="25" value="${esc(F.pAge||'')}"></div>
+      <div><label class="f" for="pGender">Gender</label><select id="pGender" name="pGender"><option${F.pGender==='Boy'?' selected':''}>Boy</option><option${F.pGender==='Girl'?' selected':''}>Girl</option><option${F.pGender==='Other'?' selected':''}>Other</option></select></div>
+    </div>
+    <div class="grid2">
+      <div><label class="f" for="pPosition">Position</label><select id="pPosition" name="pPosition">${roles.map(r=>`<option${r===F.pPosition?' selected':''}>${esc(r)}</option>`).join('')}</select></div>
+      <div><label class="f" for="pNumber">Shirt number</label><input id="pNumber" name="pNumber" value="${esc(F.pNumber||'')}" placeholder="Optional"></div>
+    </div>
+    <div class="btns"><button type="button" class="btn primary block" data-act="addPlayer">Add player</button></div>`;
+  return `${draft.error?`<div class="err">${esc(draft.error)}</div>`:''}
+  <form class="stack" data-form="register">
+    <section class="card">
+      <div class="eyebrow">Team details</div>
+      <div class="row" style="margin-top:10px">${avatar(draft.logo,F.teamName||'?','lg','team')}
+        <div class="grow">${upload(draft.logo?'Change logo':'Add team logo','data-upload="logo"')}</div></div>
+      <label class="f" for="teamName">Team name</label>
+      <input id="teamName" name="teamName" value="${esc(F.teamName||'')}" placeholder="e.g. Legae U16 Lions">
+      <label class="f" for="school">School</label>
+      <input id="school" name="school" value="${esc(F.school||'')}">
+      <label class="f" for="town">Town or city</label>
+      <input id="town" name="town" value="${esc(F.town||'')}">
+      <label class="f" for="activityId">Activity</label>
+      <select id="activityId" name="activityId" data-live>${actOptions(F.activityId)}</select>
+      <label class="f" for="ageGroup">Age group</label>
+      <select id="ageGroup" name="ageGroup" data-live>${ageOpts(F.ageGroup)}</select>
+    </section>
+    <section class="card">
+      <div class="eyebrow">Coach and venue</div>
+      <label class="f" for="coach">Coach name</label>
+      <input id="coach" name="coach" value="${esc(F.coach||'')}">
+      <label class="f" for="venue">Venue</label>
+      <input id="venue" name="venue" value="${esc(F.venue||'')}" placeholder="Pitch, court or hall">
+      <div class="grid2">
+        <div><label class="f" for="usualDay">Usual day</label><select id="usualDay" name="usualDay">${DAYS.map(d=>`<option${d===F.usualDay?' selected':''}>${d}</option>`).join('')}</select></div>
+        <div><label class="f" for="usualTime">Usual time</label><input id="usualTime" name="usualTime" type="time" value="${esc(F.usualTime||'')}"></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="row" style="justify-content:space-between"><div class="eyebrow">Squad</div><span class="tag">${draft.players.length} players</span></div>
+      <div style="margin-top:10px">${playerRows}</div>
+      ${acc('add-player','Add a player',addFields)}
+      <label class="f" for="captainId">Captain</label>
+      <select id="captainId" name="captainId"${draft.players.length?'':' disabled'}>${captainOpts||'<option value="">Add a player first</option>'}</select>
+    </section>
+    <div class="btns"><button type="submit" class="btn primary block">Register team</button></div>
+  </form>`;
+}
+
+/* ---------- Render & navigation ---------- */
+function render(){
+  const cur=stack[stack.length-1];
+  let body='';
+  switch(cur.v){
+    case 'discover': body=vDiscover(); break;
+    case 'matches': body=vMatches(); break;
+    case 'leagues': body=vLeagues(); break;
+    case 'myteams': body=vMyTeams(); break;
+    case 'team': body=vTeam(cur.p.id); break;
+    case 'media': body=vMedia(cur.p.id); break;
+    case 'challenge': body=vChallenge(cur.p.id); break;
+    case 'register': body=vRegister(); break;
+    case 'report': body=vReport(cur.p.id); break;
+    case 'league': body=vLeague(cur.p.id); break;
+    case 'newLeague': body=vNewLeague(); break;
+  }
+  const msg=ui.msg?`<div class="${ui.msg.type==='ok'?'ok':'err'}">${esc(ui.msg.text)}</div>`:'';
+  ui.msg=null;
+  const back=stack.length>1?'<button type="button" class="back" data-back>← Back</button>':'';
+  document.getElementById('view').innerHTML=msg+body+back;
+  $('#title').textContent=TITLES[cur.v]||'School Arena';
+  document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('on',b.dataset.nav===stack[0].v));
+  if(cur.v==='discover')renderDiscoverList();
+}
+function navTo(v,id){
+  if(v==='register')draft=newDraft();
+  if(v==='newLeague')ui.lg={name:'',activityId:'TEAM-FOOTBALL',ageGroup:'Under 16',picked:[]};
+  stack.push({v,p:{id}});
+  ui.armed=false;
+  render();window.scrollTo(0,0);
+}
+function goHome(v){stack=[{v,p:{}}];ui.armed=false;render();window.scrollTo(0,0);}
+function goBack(){if(stack.length>1)stack.pop();render();window.scrollTo(0,0);}
+
+/* ---------- Register helpers ---------- */
+function captureDraft(){
+  const f=document.querySelector('[data-form="register"]');if(!f)return;
+  [...f.elements].forEach(el=>{if(el.name)draft.form[el.name]=el.value;});
+}
+function addPlayer(){
+  captureDraft();
+  const F=draft.form;
+  const name=(F.pName||'').trim();
+  const age=Number(F.pAge);
+  const max=ageMax(F.ageGroup);
+  if(!name){draft.error='Enter the player name.';}
+  else if(!age||age<5||age>25){draft.error='Enter a realistic age for this player.';}
+  else if(max!=null&&age>max){draft.error=`${name} is too old for ${F.ageGroup} (maximum age ${max}).`;}
+  else{
+    draft.players.push({id:uid('p'),name,age,gender:F.pGender||'',position:F.pPosition||act(F.activityId).roles[0]||'',number:(F.pNumber||'').trim(),photo:F.pPhoto||''});
+    if(!F.captainId)F.captainId=draft.players[0].id;
+    F.pName='';F.pAge='';F.pNumber='';F.pPhoto='';
+    draft.error='';
+  }
+  render();
+}
+function removePlayer(id){
+  captureDraft();
+  draft.players=draft.players.filter(p=>p.id!==id);
+  if(draft.form.captainId===id)draft.form.captainId=draft.players[0]?draft.players[0].id:'';
+  render();
+}
+function submitRegister(){
+  captureDraft();
+  const F=draft.form;
+  const need=[['teamName','team name'],['school','school'],['town','town'],['coach','coach name'],['venue','venue']];
+  const miss=need.find(([k])=>!(F[k]||'').trim());
+  const max=ageMax(F.ageGroup);
+  const tooOld=draft.players.find(p=>max!=null&&p.age>max);
+  let error='';
+  if(miss)error=`Enter the ${miss[1]}.`;
+  else if(!draft.players.length)error='Add at least one player to the squad.';
+  else if(!draft.players.some(p=>p.id===F.captainId))error='Choose a captain from the squad.';
+  else if(tooOld)error=`${tooOld.name} is too old for ${F.ageGroup} (maximum age ${max}).`;
+  if(error){draft.error=error;render();return;}
+  const t={id:uid('t'),mine:true,name:F.teamName.trim(),school:F.school.trim(),town:F.town.trim(),activityId:F.activityId,ageGroup:F.ageGroup,coach:F.coach.trim(),captainId:F.captainId,venue:F.venue.trim(),usualDay:F.usualDay,usualTime:F.usualTime||'',logo:draft.logo||'',players:draft.players};
+  S.teams.unshift(t);save();
+  draft=newDraft();
+  ui.msg={type:'ok',text:`${t.name} is registered.`};
+  stack=[{v:'myteams',p:{}}];
+  render();window.scrollTo(0,0);
+}
+function submitChallenge(f){
+  const fd=new FormData(f);
+  const oppId=fd.get('oppId'),myId=fd.get('myTeamId'),date=fd.get('date')||'',time=fd.get('time')||'',venue=String(fd.get('venue')||'').trim();
+  if(!date||date<TODAY){ui.msg={type:'err',text:'Choose a date from today onwards.'};render();return;}
+  const mine=team(myId);if(!mine)return;
+  S.fixtures.unshift({id:uid('f'),activityId:mine.activityId,homeId:myId,awayId:oppId,challengerId:myId,date,time,venue:venue||mine.venue,notes:String(fd.get('notes')||'').trim(),status:'proposed',homeScore:null,awayScore:null,summary:'',leagueId:null});
+  save();
+  ui.matchTab='upcoming';
+  ui.msg={type:'ok',text:'Challenge sent. You will see their reply under Matches.'};
+  stack=[{v:'matches',p:{}}];
+  render();window.scrollTo(0,0);
+}
+function submitReport(f){
+  const fd=new FormData(f);
+  const hs=Number(fd.get('homeScore')),as=Number(fd.get('awayScore'));
+  if(!Number.isInteger(hs)||!Number.isInteger(as)||hs<0||as<0){ui.msg={type:'err',text:'Enter whole-number scores.'};render();return;}
+  const fx=S.fixtures.find(x=>x.id===f.dataset.id);if(!fx)return;
+  fx.homeScore=hs;fx.awayScore=as;fx.summary=String(fd.get('summary')||'').trim();fx.status='completed';
+  save();
+  ui.msg={type:'ok',text:'Result published.'};
+  goBack();
+}
+function syncLeague(){
+  const f=document.querySelector('[data-form="league"]');
+  if(f&&f.name)ui.lg.name=f.name.value;
+}
+function submitLeague(f){
+  const L=ui.lg;
+  const name=String(new FormData(f).get('name')||'').trim();
+  const picked=L.picked.filter(id=>{const t=team(id);return t&&compatible(t,{activityId:L.activityId,ageGroup:L.ageGroup});});
+  if(!name){ui.msg={type:'err',text:'Give the league a name.'};render();return;}
+  if(picked.length<3){ui.msg={type:'err',text:'Pick at least three teams in the same activity and age group.'};render();return;}
+  const lg={id:uid('lg'),name,activityId:L.activityId,ageGroup:L.ageGroup,teamIds:picked,createdAt:new Date().toISOString()};
+  for(let i=0;i<picked.length;i++){
+    for(let j=i+1;j<picked.length;j++){
+      S.fixtures.push({id:uid('f'),activityId:L.activityId,homeId:picked[i],awayId:picked[j],challengerId:picked[i],date:'',time:'',venue:(team(picked[i])||{}).venue||'To be confirmed',notes:'',status:'scheduled',homeScore:null,awayScore:null,summary:'',leagueId:lg.id});
+    }
+  }
+  S.leagues.unshift(lg);save();
+  ui.lg={name:'',activityId:'TEAM-FOOTBALL',ageGroup:'Under 16',picked:[]};
+  ui.msg={type:'ok',text:`${name} is created with ${picked.length} teams.`};
+  stack=[{v:'leagues',p:{}}];
+  render();window.scrollTo(0,0);
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-nav],[data-go],[data-back],[data-act]');if(!t)return;
+  if(t.hasAttribute('data-nav')){goHome(t.dataset.nav);return;}
+  if(t.hasAttribute('data-back')){goBack();return;}
+  if(t.hasAttribute('data-go')){navTo(t.dataset.go,t.dataset.id||'');return;}
+  const id=t.dataset.id;
+  switch(t.dataset.act){
+    case 'tab': ui.matchTab=t.dataset.tab; render(); break;
+    case 'accept': {const f=S.fixtures.find(x=>x.id===id);if(f){f.status='scheduled';save();ui.msg={type:'ok',text:'Challenge accepted. Date set.'};}render();break;}
+    case 'decline': {const f=S.fixtures.find(x=>x.id===id);if(f){f.status='declined';save();}ui.msg={type:'ok',text:'Challenge declined.'};render();break;}
+    case 'addPlayer': addPlayer(); break;
+    case 'removePlayer': removePlayer(id); break;
+    case 'removeLogo': {const tm=team(t.dataset.team);if(tm){tm.logo='';save();}render();break;}
+    case 'removePhoto': {const tm=team(t.dataset.team);const p=tm&&tm.players.find(x=>x.id===id);if(p){p.photo='';save();}render();break;}
+    case 'resetSample':
+      if(!ui.armed){ui.armed=true;render();break;}
+      S={seeded:false,teams:[],fixtures:[],leagues:[]};save();
+      ui.armed=false;ui.msg={type:'ok',text:'Example data erased.'};
+      stack=[{v:'myteams',p:{}}];render();break;
+  }
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target;
+  if(f.dataset.form==='register')submitRegister();
+  else if(f.dataset.form==='challenge')submitChallenge(f);
+  else if(f.dataset.form==='report')submitReport(f);
+  else if(f.dataset.form==='league')submitLeague(f);
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.filter==='q'){ui.filters.q=el.value;renderDiscoverList();}
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.type==='file'&&el.dataset.upload){
+    const file=el.files&&el.files[0];
+    const d=el.dataset;
+    if(file)readImage(file,url=>applyUpload(d.upload,d.team,d.id,url));
+    el.value='';
+    return;
+  }
+  if(el.dataset.filter&&el.dataset.filter!=='q'){ui.filters[el.dataset.filter]=el.value;renderDiscoverList();return;}
+  if(el.dataset.live&&el.closest('[data-form="register"]')){captureDraft();render();return;}
+  if(el.dataset.live&&el.closest('[data-form="league"]')){syncLeague();ui.lg[el.name]=el.value;ui.lg.picked=[];render();return;}
+  if(el.dataset.pick){
+    syncLeague();
+    const id=el.dataset.pick,L=ui.lg;
+    L.picked=el.checked?[...L.picked.filter(x=>x!==id),id]:L.picked.filter(x=>x!==id);
+    render();
+  }
+});
+document.addEventListener('toggle',e=>{
+  const d=e.target;
+  if(d.matches&&d.matches('details[data-acc]')){d.open?openSet.add(d.dataset.acc):openSet.delete(d.dataset.acc);}
+},true);
+
+let S=load();
+render();
+</script>
+
+</body></html>

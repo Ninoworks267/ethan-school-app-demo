@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School Directory - Ethan English Medium</title>
+  <meta name="description" content="Search the public Botswana school directory by name, region, sector and level.">
+  <link rel="stylesheet" href="../../shared/styles/theme.css">
+  <link rel="stylesheet" href="../../shared/styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div data-site-nav data-variant="public"></div>
+
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <span class="eyebrow">Public directory</span>
+        <h1>Find a school.</h1>
+        <p class="lead">Search 955 Botswana schools by name, region, sector and level.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="directory" aria-labelledby="directory-heading">
+      <h2 id="directory-heading" class="visually-hidden">School directory</h2>
+
+      <form class="filters" id="filters" role="search" aria-label="Filter schools">
+        <div class="field field--grow">
+          <label for="filter-query">Search</label>
+          <input id="filter-query" name="q" type="search" placeholder="School, town or region" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-sector">Sector</label>
+          <select id="filter-sector" name="sector">
+            <option value="">All sectors</option>
+            <option value="Private">Private</option>
+            <option value="Public">Public</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-level">Level</label>
+          <select id="filter-level" name="level">
+            <option value="">All levels</option>
+            <option value="Primary">Primary</option>
+            <option value="Secondary">Secondary</option>
+            <option value="Senior Secondary">Senior Secondary</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-region">Region</label>
+          <select id="filter-region" name="region">
+            <option value="">All regions</option>
+          </select>
+        </div>
+        <div class="field field--actions">
+          <button type="button" class="btn btn--secondary" id="filter-clear">Clear</button>
+        </div>
+      </form>
+
+      <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+
+      <ul class="school-list" id="school-list"></ul>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <h3>No schools match those filters.</h3>
+        <p>Try a different spelling or clear the filters.</p>
+      </div>
+
+      <nav class="pagination" id="pagination" aria-label="Directory pages" hidden></nav>
+    </section>
+
+    <section class="section container" id="profile" hidden aria-labelledby="profile-name">
+      <p><a href="schools.html">&larr; Back to directory</a></p>
+      <article class="profile card">
+        <span class="pill" id="profile-level"></span>
+        <h1 id="profile-name"></h1>
+        <p class="lead" id="profile-meta"></p>
+        <dl class="detail-list">
+          <div><dt>Region</dt><dd id="profile-region"></dd></div>
+          <div><dt>Location</dt><dd id="profile-location"></dd></div>
+          <div><dt>Type</dt><dd id="profile-type"></dd></div>
+          <div><dt>Phone</dt><dd id="profile-phone"></dd></div>
+          <div><dt>Address</dt><dd id="profile-address"></dd></div>
+          <div><dt>School ID</dt><dd id="profile-id"></dd></div>
+        </dl>
+        <p class="notice notice--info" id="profile-note" hidden>Some contact details are not yet provided for this school.</p>
+        <p><a class="btn btn--primary" href="schools.html">Back to directory</a></p>
+      </article>
+    </section>
+
+    <section class="section container" id="not-found" hidden aria-labelledby="not-found-heading">
+      <div class="notice notice--warning">
+        <div>
+          <h1 id="not-found-heading">School not found</h1>
+          <p>That school ID is not in the directory. It may have been mistyped or removed.</p>
+          <p><a class="btn btn--primary" href="schools.html">Back to the directory</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Ethan English Medium &middot; Public</span>
+      <span><a href="../../index.html">Back to welcome</a></span>
+    </div>
+  </footer>
+
+  <script src="../../shared/scripts/nav.js" defer></script>
+  <script type="module">
+    import { BOTSWANA_SCHOOLS, filterSchools } from '../scripts/botswana-all-schools-compiled.js';
+
+    const PAGE_SIZE = 24;
+    const byId = (id) => document.getElementById(id);
+    const hero = byId('hero');
+    const directorySection = byId('directory');
+    const profileSection = byId('profile');
+    const notFoundSection = byId('not-found');
+    const params = new URLSearchParams(window.location.search);
+    const schoolId = params.get('school');
+
+    function setVisible(element, visible) {
+      element.hidden = !visible;
+    }
+
+    function renderProfile(id) {
+      const school = BOTSWANA_SCHOOLS.find((entry) => entry.id === id);
+
+      setVisible(hero, false);
+      setVisible(directorySection, false);
+
+      if (!school) {
+        setVisible(profileSection, false);
+        setVisible(notFoundSection, true);
+        document.title = 'School not found - Ethan English Medium';
+        return;
+      }
+
+      setVisible(profileSection, true);
+      document.title = school.name + ' - Ethan English Medium';
+
+      byId('profile-level').textContent = school.level || 'School';
+      byId('profile-name').textContent = school.name || 'Unnamed school';
+      byId('profile-meta').textContent = [school.sector, school.type].filter(Boolean).join(' \u00b7 ') || 'School record';
+
+      const fields = {
+        'profile-region': school.region,
+        'profile-location': school.location,
+        'profile-type': school.type,
+        'profile-phone': school.phone,
+        'profile-address': school.address,
+        'profile-id': school.id
+      };
+
+      let missing = false;
+      for (const [elementId, value] of Object.entries(fields)) {
+        const element = byId(elementId);
+        if (value && String(value).trim()) {
+          element.textContent = value;
+          element.classList.remove('muted');
+        } else {
+          element.textContent = 'Not yet provided';
+          element.classList.add('muted');
+          missing = true;
+        }
+      }
+
+      byId('profile-note').hidden = !missing;
+    }
+
+    function initDirectory() {
+      const queryEl = byId('filter-query');
+      const sectorEl = byId('filter-sector');
+      const levelEl = byId('filter-level');
+      const regionEl = byId('filter-region');
+      const clearEl = byId('filter-clear');
+      const listEl = byId('school-list');
+      const countEl = byId('result-count');
+      const emptyEl = byId('empty-state');
+      const paginationEl = byId('pagination');
+
+      const regions = [...new Set(BOTSWANA_SCHOOLS.map((school) => school.region).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b));
+
+      for (const region of regions) {
+        const option = document.createElement('option');
+        option.value = region;
+        option.textContent = region;
+        regionEl.append(option);
+      }
+
+      const state = {
+        q: params.get('q') || '',
+        sector: params.get('sector') || '',
+        level: params.get('level') || '',
+        region: params.get('region') || '',
+        page: Math.max(1, parseInt(params.get('page') || '1', 10) || 1)
+      };
+
+      function applySelect(element, value) {
+        const allowed = [...element.options].some((option) => option.value === value);
+        element.value = allowed ? value : '';
+        return element.value;
+      }
+
+      state.sector = applySelect(sectorEl, state.sector);
+      state.level = applySelect(levelEl, state.level);
+      state.region = applySelect(regionEl, state.region);
+      queryEl.value = state.q;
+
+      function syncUrl() {
+        const next = new URLSearchParams();
+        if (state.q) next.set('q', state.q);
+        if (state.sector) next.set('sector', state.sector);
+        if (state.level) next.set('level', state.level);
+        if (state.region) next.set('region', state.region);
+        if (state.page > 1) next.set('page', String(state.page));
+        const search = next.toString();
+        try {
+          window.history.replaceState(null, '', search ? '?' + search : window.location.pathname);
+        } catch (error) {
+          /* history is unavailable on some file:// contexts */
+        }
+      }
+
+      function renderList(items) {
+        listEl.replaceChildren();
+        listEl.hidden = items.length === 0;
+        emptyEl.hidden = items.length > 0;
+
+        for (const school of items) {
+          const item = document.createElement('li');
+          item.className = 'school-card';
+
+          const link = document.createElement('a');
+          link.href = 'schools.html?school=' + encodeURIComponent(school.id);
+
+          const level = document.createElement('span');
+          level.className = 'pill';
+          level.textContent = school.level || 'School';
+
+          const name = document.createElement('h3');
+          name.textContent = school.name || 'Unnamed school';
+
+          const meta = document.createElement('p');
+          meta.textContent = [school.type, school.location, school.region].filter(Boolean).join(' \u00b7 ') || 'Details not yet provided';
+
+          link.append(level, name, meta);
+          item.append(link);
+          listEl.append(item);
+        }
+      }
+
+      function renderCount(total, start, shown) {
+        if (!total) {
+          countEl.textContent = 'No schools match the current filters.';
+          return;
+        }
+        const from = start + 1;
+        const to = start + shown;
+        countEl.textContent = 'Showing ' + from + '\u2013' + to + ' of ' + total + ' school' + (total === 1 ? '' : 's') + '.';
+      }
+
+      function renderPagination(totalPages) {
+        paginationEl.replaceChildren();
+        paginationEl.hidden = totalPages <= 1;
+        if (totalPages <= 1) return;
+
+        function control(label, page, options) {
+          const settings = options || {};
+          if (settings.current) {
+            const current = document.createElement('span');
+            current.textContent = label;
+            current.setAttribute('aria-current', 'page');
+            return current;
+          }
+          if (settings.disabled) {
+            const disabled = document.createElement('span');
+            disabled.textContent = label;
+            disabled.className = 'is-disabled';
+            disabled.setAttribute('aria-disabled', 'true');
+            return disabled;
+          }
+          const link = document.createElement('a');
+          link.href = '#';
+          link.textContent = label;
+          link.addEventListener('click', (event) => {
+            event.preventDefault();
+            state.page = page;
+            update();
+            directorySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          return link;
+        }
+
+        paginationEl.append(control('Previous', state.page - 1, { disabled: state.page === 1 }));
+
+        const pages = new Set([1, totalPages]);
+        for (let page = Math.max(1, state.page - 2); page <= Math.min(totalPages, state.page + 2); page += 1) {
+          pages.add(page);
+        }
+
+        let previous = 0;
+        for (const page of [...pages].sort((a, b) => a - b)) {
+          if (page - previous > 1) {
+            const gap = document.createElement('span');
+            gap.className = 'pagination__gap';
+            gap.textContent = '\u2026';
+            gap.setAttribute('aria-hidden', 'true');
+            paginationEl.append(gap);
+          }
+          paginationEl.append(control(String(page), page, { current: page === state.page }));
+          previous = page;
+        }
+
+        paginationEl.append(control('Next', state.page + 1, { disabled: state.page === totalPages }));
+      }
+
+      function update() {
+        const filtered = filterSchools({
+          query: state.q,
+          sector: state.sector,
+          level: state.level,
+          region: state.region
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const start = (state.page - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+        renderList(pageItems);
+        renderCount(filtered.length, start, pageItems.length);
+        renderPagination(totalPages);
+        syncUrl();
+      }
+
+      let debounce;
+      queryEl.addEventListener('input', () => {
+        window.clearTimeout(debounce);
+        debounce = window.setTimeout(() => {
+          state.q = queryEl.value;
+          state.page = 1;
+          update();
+        }, 200);
+      });
+
+      sectorEl.addEventListener('change', () => {
+        state.sector = sectorEl.value;
+        state.page = 1;
+        update();
+      });
+
+      levelEl.addEventListener('change', () => {
+        state.level = levelEl.value;
+        state.page = 1;
+        update();
+      });
+
+      regionEl.addEventListener('change', () => {
+        state.region = regionEl.value;
+        state.page = 1;
+        update();
+      });
+
+      clearEl.addEventListener('click', () => {
+        queryEl.value = '';
+        sectorEl.value = '';
+        levelEl.value = '';
+        regionEl.value = '';
+        state.q = '';
+        state.sector = '';
+        state.level = '';
+        state.region = '';
+        state.page = 1;
+        update();
+        queryEl.focus();
+      });
+
+      update();
+    }
+
+    if (schoolId) {
+      renderProfile(schoolId);
+    } else {
+      initDirectory();
+    }
+  </script>
+</body>
+</html>
