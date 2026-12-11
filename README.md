@@ -6,6 +6,8 @@ This repository contains a public-safe, static demo of the Ethan English Medium 
 
 - Welcome page
 - Public demo hub
+- Full synthetic role demo: administrator, teacher, parent, learner, coach and nurse dashboards
+- Learner directory and profiles with generated avatars
 - School directory
 - School Arena
 - Clubs, sports and team sign-up

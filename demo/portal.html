@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Role Portals Demo - Ethan English Medium</title>
+  <meta name="description" content="Synthetic administrator, teacher, parent, learner, coach and nurse dashboards for the Ethan English Medium public demo.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../shared/styles/theme.css">
+  <link rel="stylesheet" href="../shared/styles/components.css">
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body class="portal-body">
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <div class="demo-banner" role="note">
+    Synthetic role demo &mdash; every name, mark and avatar is fake. No real learner or staff data is shown.
+  </div>
+
+  <header class="portal-header">
+    <div class="container portal-header__inner">
+      <a class="brand" href="../index.html">
+        <img class="portal-logo" src="../shared/media/gallery/schools/badges/ethan-logo.png" alt="">
+        <span class="brand__text"><strong>Ethan English Medium</strong><small>Role demo</small></span>
+      </a>
+      <nav class="role-tabs" aria-label="Choose a demo role">
+        <a href="?role=admin" data-role="admin">Administrator</a>
+        <a href="?role=teacher" data-role="teacher">Teacher</a>
+        <a href="?role=parent" data-role="parent">Parent</a>
+        <a href="?role=student" data-role="student">Learner</a>
+        <a href="?role=coach" data-role="coach">Coach</a>
+        <a href="?role=nurse" data-role="nurse">Nurse</a>
+      </nav>
+      <a class="portal-home" href="index.html">Demo hub</a>
+    </div>
+  </header>
+
+  <main id="app" class="container portal-layout" tabindex="-1"></main>
+
+  <div id="studentModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-student></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="studentModalTitle">
+      <button class="modal-close" type="button" data-close-student aria-label="Close profile">&times;</button>
+      <div id="studentModalBody"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Ethan English Medium &middot; Synthetic role demo</span>
+      <span><a href="index.html">Demo hub</a> &middot; <a href="../index.html">Back to welcome</a></span>
+    </div>
+  </footer>
+
+  <script src="avatar.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>
