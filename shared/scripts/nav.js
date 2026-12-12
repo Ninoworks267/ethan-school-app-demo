@@ -26,8 +26,6 @@
     private: [
       { label: 'Home', href: 'index.html' },
       { label: 'Demo Hub', href: 'demo/index.html' },
-      { label: 'School Houses', href: 'private/portals/school-houses.html' },
-      { label: 'All Screens', href: 'tools/all-screens.html' },
       { label: 'Public Site', href: 'public/pages/schools.html' }
     ]
   };

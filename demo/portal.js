@@ -106,6 +106,27 @@
     'Athletics Squad': ['STU-005', 'STU-007', 'STU-008', 'STU-010', 'STU-014', 'STU-018']
   };
 
+  var LEARNER_PHOTOS = {
+    'STU-001': 'students/learner-01.webp',
+    'STU-002': 'students/learner-02.webp',
+    'STU-003': 'students/learner-03.webp',
+    'STU-004': 'students/learner-04.webp',
+    'STU-005': 'students/learner-05.webp',
+    'STU-006': 'students/learner-06.webp',
+    'STU-007': 'students/learner-07.webp',
+    'STU-008': 'students/learner-08.webp',
+    'STU-009': 'students/learner-09.webp',
+    'STU-010': 'students/learner-10.webp',
+    'STU-011': 'students/learner-11.webp',
+    'STU-012': 'students/learner-12.webp',
+    'STU-013': 'students/learner-13.webp',
+    'STU-014': 'students/learner-14.webp',
+    'STU-015': 'students/learner-15.webp',
+    'STU-016': 'students/learner-16.webp',
+    'STU-017': 'students/learner-17.webp',
+    'STU-018': 'students/learner-18.webp'
+  };
+
   var VISITS = [
     { studentId: 'STU-001', time: '08:15', reason: 'Headache', outcome: 'Returned to class' },
     { studentId: 'STU-004', time: '09:40', reason: 'Sports scrape', outcome: 'Cleaned and cleared' },
@@ -172,9 +193,14 @@
     return 'P' + Number(value || 0).toLocaleString('en-US');
   }
 
-  function avatar(name, className) {
-    var source = window.EthanDemoAvatar ? window.EthanDemoAvatar(name, 200) : '';
-    return '<img class="avatar ' + (className || '') + '" src="' + source + '" alt="Generated avatar for ' + esc(name) + '">';
+  function photoFor(id) {
+    return LEARNER_PHOTOS[id] || '';
+  }
+
+  function avatar(name, className, photo) {
+    var source = photo || (window.EthanDemoAvatar ? window.EthanDemoAvatar(name, 200) : '');
+    var alt = photo ? 'AI-generated demo portrait for ' + esc(name) : 'Generated avatar for ' + esc(name);
+    return '<img class="avatar ' + (className || '') + '" src="' + source + '" alt="' + alt + '">';
   }
 
   function feeBadge(status) {
@@ -219,7 +245,7 @@
     return list.map(function (learner) {
       return '<tr>' +
         '<td><button class="person" type="button" onclick="openStudent(\'' + learner.id + '\')">' +
-          avatar(learner.name, 'sm') +
+          avatar(learner.name, 'sm', photoFor(learner.id)) +
           '<span><strong>' + esc(learner.name) + '</strong><small>' + esc(learner.id) + '</small></span>' +
         '</button></td>' +
         '<td>' + esc(learner.klass) + '</td>' +
@@ -352,7 +378,7 @@
 
   function childCard(learner) {
     return '<div class="mini-card">' +
-      '<div class="person">' + avatar(learner.name, 'lg') + '<div><h3>' + esc(learner.name) + '</h3><p class="muted">' + esc(learner.klass) + ' Â· ' + esc(learner.house) + ' House</p></div></div>' +
+      '<div class="person">' + avatar(learner.name, 'lg', photoFor(learner.id)) + '<div><h3>' + esc(learner.name) + '</h3><p class="muted">' + esc(learner.klass) + ' Â· ' + esc(learner.house) + ' House</p></div></div>' +
       '<div class="bar"><span style="width:' + learner.attendance + '%"></span></div>' +
       '<small>' + learner.attendance + '% attendance Â· ' + feeBadge(learner.fee) + '</small>' +
       '<button class="btn btn--secondary btn--sm" type="button" onclick="openStudent(\'' + learner.id + '\')">View profile</button>' +
@@ -385,7 +411,7 @@
         '<div class="panel-head"><div><h2>Family fees</h2><p>Term 2, 2027</p></div></div>' +
         '<div class="finance-row"><span>Billed</span><div class="bar"><span style="width:100%"></span></div><strong>' + money(children.length * 8500) + '</strong></div>' +
         '<div class="finance-row"><span>Outstanding</span><div class="bar"><span style="width:' + (outstanding ? 18 : 0) + '%;background:var(--danger)"></span></div><strong>' + money(outstanding) + '</strong></div>' +
-        '<div class="notice notice--info"><div><strong>Demo account.</strong> This family view uses synthetic learners and generated avatars. No real parent or child data is stored.</div></div>' +
+        '<div class="notice notice--info"><div><strong>Demo account.</strong> This family view uses synthetic learners and AI-generated portraits. No real parent or child data is stored.</div></div>' +
       '</section>' +
       '<section class="panel" id="notices">' +
         '<div class="panel-head"><div><h2>Notices</h2><p>Latest school announcements</p></div></div>' +
@@ -399,7 +425,7 @@
     return '' +
       '<section class="portal-hero" id="overview">' +
         '<div class="student-profile" style="padding:0;margin:0">' +
-          avatar(learner.name, 'xl') +
+          avatar(learner.name, 'xl', photoFor(learner.id)) +
           '<div><span class="eyebrow">Learner profile</span><h1>' + esc(learner.name) + '</h1><p>' + esc(learner.klass) + ' Â· ' + esc(learner.house) + ' House Â· ' + esc(learner.id) + '</p></div>' +
         '</div>' +
         '<div class="cluster"><button class="btn btn--gold" type="button" onclick="openStudent(\'' + learner.id + '\')">Open full profile</button></div>' +
@@ -461,7 +487,7 @@
         '<div class="panel-head"><div><h2>Football squad</h2><p>Sample player profiles</p></div></div>' +
         '<div class="table-wrap"><table class="portal-table"><thead><tr><th>Player</th><th>Class</th><th>House</th><th>Attendance</th><th></th></tr></thead><tbody>' +
           footballSquad.map(function (learner) {
-            return '<tr><td><button class="person" type="button" onclick="openStudent(\'' + learner.id + '\')">' + avatar(learner.name, 'sm') + '<span><strong>' + esc(learner.name) + '</strong><small>' + esc(learner.id) + '</small></span></button></td><td>' + esc(learner.klass) + '</td><td>' + esc(learner.house) + '</td><td>' + learner.attendance + '%</td><td><button class="btn btn--secondary btn--sm" type="button" onclick="openStudent(\'' + learner.id + '\')">Profile</button></td></tr>';
+            return '<tr><td><button class="person" type="button" onclick="openStudent(\'' + learner.id + '\')">' + avatar(learner.name, 'sm', photoFor(learner.id)) + '<span><strong>' + esc(learner.name) + '</strong><small>' + esc(learner.id) + '</small></span></button></td><td>' + esc(learner.klass) + '</td><td>' + esc(learner.house) + '</td><td>' + learner.attendance + '%</td><td><button class="btn btn--secondary btn--sm" type="button" onclick="openStudent(\'' + learner.id + '\')">Profile</button></td></tr>';
           }).join('') +
         '</tbody></table></div>' +
       '</section>';
@@ -484,7 +510,7 @@
         '<div class="table-wrap"><table class="portal-table"><thead><tr><th>Learner</th><th>Time</th><th>Reason</th><th>Outcome</th><th></th></tr></thead><tbody>' +
           VISITS.map(function (visit) {
             var learner = findLearner(visit.studentId);
-            return '<tr><td><button class="person" type="button" onclick="openStudent(\'' + learner.id + '\')">' + avatar(learner.name, 'sm') + '<span><strong>' + esc(learner.name) + '</strong><small>' + esc(learner.klass) + '</small></span></button></td><td>' + esc(visit.time) + '</td><td>' + esc(visit.reason) + '</td><td>' + esc(visit.outcome) + '</td><td><button class="btn btn--secondary btn--sm" type="button" onclick="openStudent(\'' + learner.id + '\')">Profile</button></td></tr>';
+            return '<tr><td><button class="person" type="button" onclick="openStudent(\'' + learner.id + '\')">' + avatar(learner.name, 'sm', photoFor(learner.id)) + '<span><strong>' + esc(learner.name) + '</strong><small>' + esc(learner.klass) + '</small></span></button></td><td>' + esc(visit.time) + '</td><td>' + esc(visit.reason) + '</td><td>' + esc(visit.outcome) + '</td><td><button class="btn btn--secondary btn--sm" type="button" onclick="openStudent(\'' + learner.id + '\')">Profile</button></td></tr>';
           }).join('') +
         '</tbody></table></div>' +
       '</section>' +
@@ -532,11 +558,11 @@
     });
     $('app').innerHTML =
       '<aside class="portal-side">' +
-        '<div class="side-profile">' + avatar(meta.person, 'lg') + '<div><strong>' + esc(meta.person) + '</strong><span>' + esc(meta.title) + '</span></div></div>' +
+        '<div class="side-profile">' + avatar(meta.person, 'lg', role === 'student' ? photoFor('STU-001') : '') + '<div><strong>' + esc(meta.person) + '</strong><span>' + esc(meta.title) + '</span></div></div>' +
         '<nav class="side-nav" aria-label="Sections">' + meta.nav.map(function (item) {
           return '<a href="#' + item[0] + '">' + esc(item[1]) + '</a>';
         }).join('') + '</nav>' +
-        '<div class="side-note"><strong>Synthetic demo</strong>Every name, mark, avatar and record is fake. No real learner or staff data is shown.</div>' +
+        '<div class="side-note"><strong>Synthetic demo</strong>Every name, mark, portrait and record is synthetic. No real learner or staff data is shown.</div>' +
         '<a class="side-link" href="index.html">Back to demo hub</a>' +
       '</aside>' +
       '<section class="portal-content">' + renderRole(role) + '</section>';
@@ -556,8 +582,8 @@
     var marks = marksFor(learner);
     $('studentModalBody').innerHTML =
       '<div class="student-profile">' +
-        avatar(learner.name, 'xl') +
-        '<div><span class="eyebrow">' + esc(learner.id) + '</span><h2 id="studentModalTitle">' + esc(learner.name) + '</h2><p>' + esc(learner.klass) + ' Â· ' + esc(learner.house) + ' House</p><div class="cluster" style="margin-top:8px"><span class="badge badge--info">Generated avatar</span>' + feeBadge(learner.fee) + '</div></div>' +
+        avatar(learner.name, 'xl', photoFor(learner.id)) +
+        '<div><span class="eyebrow">' + esc(learner.id) + '</span><h2 id="studentModalTitle">' + esc(learner.name) + '</h2><p>' + esc(learner.klass) + ' Â· ' + esc(learner.house) + ' House</p><div class="cluster" style="margin-top:8px"><span class="badge badge--info">AI-generated portrait</span>' + feeBadge(learner.fee) + '</div></div>' +
       '</div>' +
       '<div class="detail-grid">' +
         '<div><h3>Profile</h3><dl class="kv">' +
@@ -575,7 +601,7 @@
           }).join('') +
         '</tbody></table></div></div>' +
       '</div>' +
-      '<div class="profile-note"><strong>Teacher note:</strong> ' + esc(learner.comment) + '<br><span class="muted">This profile and avatar are synthetic.</span></div>';
+      '<div class="profile-note"><strong>Teacher note:</strong> ' + esc(learner.comment) + '<br><span class="muted">This profile and AI-generated portrait are synthetic.</span></div>';
     $('studentModal').hidden = false;
     document.body.classList.add('modal-open');
     var close = document.querySelector('#studentModal .modal-close');

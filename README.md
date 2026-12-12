@@ -7,7 +7,7 @@ This repository contains a public-safe, static demo of the Ethan English Medium 
 - Welcome page
 - Public demo hub
 - Full synthetic role demo: administrator, teacher, parent, learner, coach and nurse dashboards
-- Learner directory and profiles with generated avatars
+- Learner directory and profiles with AI-generated demo portraits
 - School directory
 - School Arena
 - Clubs, sports and team sign-up
@@ -16,7 +16,7 @@ This repository contains a public-safe, static demo of the Ethan English Medium 
 
 ## Privacy
 
-This public copy uses synthetic demo data only. It does not include private role portals, learner or staff records, medical or finance screens, or real photographs. Those remain in a separate private repository.
+This public copy uses synthetic demo data only. It does not include private role portals, learner or staff records, medical or finance screens, or real photographs. Learner portraits are AI-generated synthetic images. Real records and photographs remain in a separate private repository.
 
 ## Run locally
 
